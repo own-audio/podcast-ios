@@ -17,6 +17,10 @@ All notable changes to own.audio Podcasts. The format follows
   the English, the Czech, the places the app shows them and own.audio Music's wording (202
   corrections), and marked translated; not yet read by a native speaker. They live in
   `scripts/translations/<language>.json`, which `scripts/make-catalog.py` reads.
+- `scripts/app-store-upload.swift` sends the release notes in `AppStore/<language>/whats_new.txt`
+  ("What's New"), once the app has a released version; App Store Connect refuses them on the
+  first one. `--only <name>` uploads that one screenshot and leaves the others as they are, and
+  a request App Store Connect answers with 401 or 500 is tried again (a POST only after a 401).
 - Create Account and Sign In on the welcome screen open one sheet for own.audio's hosted
   service: **Continue with Apple** and **Continue with Google** at the top (either makes the
   account on first use), then email and password (and a name for a new account). A fixed
