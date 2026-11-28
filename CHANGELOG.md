@@ -6,8 +6,17 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Slovak, Hungarian, German, French, Spanish and Italian use the same words as the other own.audio apps and the web: shared sentences read the same, French and Italian use the typographic apostrophe, and summary, sleep timer, two-factor code and Low Data Mode have one name per language (`scripts/translations/`, catalogs regenerated).
+
 ### Added
 
+- Slovak, Hungarian, German, French, Spanish and Italian, in the app, the widget, the Siri
+  phrases and the permission text. Written by machine, then reviewed string by string against
+  the English, the Czech, the places the app shows them and own.audio Music's wording (202
+  corrections), and marked translated; not yet read by a native speaker. They live in
+  `scripts/translations/<language>.json`, which `scripts/make-catalog.py` reads.
 - Create Account and Sign In on the welcome screen open one sheet for own.audio's hosted
   service: **Continue with Apple** and **Continue with Google** at the top (either makes the
   account on first use), then email and password (and a name for a new account). A fixed

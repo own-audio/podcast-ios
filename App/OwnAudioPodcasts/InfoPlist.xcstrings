@@ -15,6 +15,42 @@
             "state": "translated",
             "value": "own.podcast"
           }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
         }
       }
     },
@@ -27,6 +63,42 @@
           }
         },
         "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "own.podcast"
+          }
+        },
+        "it": {
           "stringUnit": {
             "state": "translated",
             "value": "own.podcast"
@@ -46,6 +118,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Připojuje se k podcastovému serveru ve vaší místní síti."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripája sa k podcastovému serveru vo vašej miestnej sieti."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csatlakozik a helyi hálózatán lévő podcastszerverhez."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindet sich mit dem Podcast-Server in deinem lokalen Netzwerk."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecte au serveur de podcasts de votre réseau local."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conecta al servidor de podcasts de tu red local."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si connette al server di podcast nella tua rete locale."
           }
         }
       }

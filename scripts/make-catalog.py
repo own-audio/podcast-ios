@@ -1,6 +1,11 @@
 # Generates App/OwnAudioPodcasts/Localizable.xcstrings and InfoPlist.xcstrings from the table below:
 # English keys (as the code has them; list them with `xcodebuild -exportLocalizations`) and their
 # Czech. Run from the repository root: python3 scripts/make-catalog.py
+#
+# Slovak, Hungarian, German, French, Spanish and Italian come from scripts/translations/<lang>.json
+# (same English keys, sections strings/plurals/info/shortcuts/widget). They were written by
+# machine and reviewed against the English, the Czech and own.audio Music on 2026-11-28 (not yet
+# by a native speaker); a language left out of REVIEWED is marked needs_review. A key missing from one of those files fails the run on purpose.
 
 import json
 cs = {
@@ -438,13 +443,22 @@ plurals = {
  "%lld Episodes": {"en": {"one": "%lld Episode", "other": "%lld Episodes"}, "cs": {"one": "%lld epizoda", "few": "%lld epizody", "many": "%lld epizody", "other": "%lld epizod"}},
  "Retry %lld Failed": {"en": {"one": "Retry %lld Failed", "other": "Retry %lld Failed"}, "cs": {"one": "Zkusit znovu %lld neúspěšné", "few": "Zkusit znovu %lld neúspěšná", "many": "Zkusit znovu %lld neúspěšného", "other": "Zkusit znovu %lld neúspěšných"}},
 }
-def unit(v): return {"stringUnit": {"state": "translated", "value": v}}
+def unit(v, state="translated"): return {"stringUnit": {"state": state, "value": v}}
+LANGS = ("sk", "hu", "de", "fr", "es", "it")
+REVIEWED = set(LANGS)
+more = {lang: json.load(open(f"scripts/translations/{lang}.json")) for lang in LANGS}
+def other(lang, v): return unit(v, "translated" if lang in REVIEWED else "needs_review")
+def add_others(localizations, section, key):
+    for lang in LANGS: localizations[lang] = other(lang, more[lang][section][key])
 strings = {}
 for key, value in cs.items():
     strings[key] = {"localizations": {"cs": unit(value)}}
+    add_others(strings[key]["localizations"], "strings", key)
     if key in ("own.audio", "Audiobookshelf", "", "123456", "https://example.com/feed.xml", "https://podcasts.example.com", "http://192.168.1.20:8080", "AirPlay"): strings[key]["shouldTranslate"] = False
 for key, forms in plurals.items():
     strings[key] = {"localizations": {lang: {"variations": {"plural": {k: unit(v) for k, v in f.items()}}} for lang, f in forms.items()}}
+    for lang in LANGS:
+        strings[key]["localizations"][lang] = {"variations": {"plural": {k: other(lang, v) for k, v in more[lang]["plurals"][key].items()}}}
 catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
 json.dump(catalog, open("App/OwnAudioPodcasts/Localizable.xcstrings", "w"), ensure_ascii=False, indent=2)
 info = {"sourceLanguage": "en", "version": "1.0", "strings": {
@@ -452,6 +466,7 @@ info = {"sourceLanguage": "en", "version": "1.0", "strings": {
     "CFBundleName": {"localizations": {"en": unit("own.podcast"), "cs": unit("own.podcast")}},
     "NSLocalNetworkUsageDescription": {"localizations": {"en": unit("Connects to the podcast server on your local network."), "cs": unit("Připojuje se k podcastovému serveru ve vaší místní síti.")}},
 }}
+for key, entry in info["strings"].items(): add_others(entry["localizations"], "info", key)
 json.dump(info, open("App/OwnAudioPodcasts/InfoPlist.xcstrings", "w"), ensure_ascii=False, indent=2)
 # Siri phrases (AppShortcutsProvider); ${applicationName} and ${show} are the placeholders.
 shortcuts = {
@@ -461,7 +476,13 @@ shortcuts = {
     "Play ${show} in ${applicationName}": "Přehraj ${show} v ${applicationName}",
     "Listen to ${show} in ${applicationName}": "Pusť ${show} v ${applicationName}",
 }
-json.dump({"sourceLanguage": "en", "version": "1.0", "strings": {k: {"localizations": {"cs": unit(v)}} for k, v in shortcuts.items()}},
+def with_others(table, section):
+    out = {}
+    for k, v in table.items():
+        out[k] = {"localizations": {"cs": unit(v)}}
+        add_others(out[k]["localizations"], section, k)
+    return out
+json.dump({"sourceLanguage": "en", "version": "1.0", "strings": with_others(shortcuts, "shortcuts")},
           open("App/OwnAudioPodcasts/AppShortcuts.xcstrings", "w"), ensure_ascii=False, indent=2)
 # The widget extension's own strings.
 widget = {
@@ -470,6 +491,6 @@ widget = {
     "Nothing new yet": "Zatím nic nového",
     "The episode you are in and the newest ones, a tap away.": "Rozposlouchaná epizoda a ty nejnovější na jedno klepnutí.",
 }
-json.dump({"sourceLanguage": "en", "version": "1.0", "strings": {k: {"localizations": {"cs": unit(v)}} for k, v in widget.items()}},
+json.dump({"sourceLanguage": "en", "version": "1.0", "strings": with_others(widget, "widget")},
           open("Widgets/Localizable.xcstrings", "w"), ensure_ascii=False, indent=2)
 print(len(strings), "keys")

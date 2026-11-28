@@ -59,5 +59,7 @@ widget keep the app's color.
 
 ## Language
 
-The app is in English and Czech, following your iPhone's language. To change it for this app
+The app is in English, Czech, Slovak, Hungarian, German, French, Spanish and Italian,
+following your iPhone's language. The six after Czech were translated by machine and then
+reviewed; no native speaker has read them yet. To change it for this app
 only, use the iPhone's **Settings → Apps → own.podcast → Language**.
