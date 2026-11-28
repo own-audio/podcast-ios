@@ -163,7 +163,9 @@ Worked out while writing the plan; each becomes a server issue when its phase st
 - `/api/v2`: follow and unfollow a podcast, add one by feed URL, refresh now, the inbox or at
   least `episodes?since=`, per-show rules (auto-store, keep), episode search, discovery through
   the server. v1 had most of these; v2 stops at the catalogue, progress and the change feed.
-- Translation routes in v2 shape (`/api/v2/translation/…`, bodies as v2 writes them).
+- Translation routes in v2 shape (`/api/v2/translation/…`, bodies as v2 writes them), in the
+  open document; `sample_url` per voice tier and language; a code (not only English text) on a
+  failed translation.
 - `playback-info` for an episode's file, as for a book file.
 
 ## Test servers
@@ -302,6 +304,48 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   (members, storage, credit, invites, joining) and Devices, on an own.audio server's page, and
   live updates over `/events`. Still to do here: sharing a show with the family, server-side
   storing, the server's auto-download setting (from P7), translation.*
+  *Translation planned in detail 2026-11-22 as P10a–P10d below: the same steps and words as
+  the web console and the Mac app. The shared spec for every own.audio client is kept with the
+  hosted service; what this app needs is here. Wording comes from the web console's catalog
+  (`own-audio-foss/i18n/strings/podcasts.json` and `generate.json`, public), copied en + cs
+  into `scripts/make-catalog.py`, never rephrased. Gate: an own.audio server whose discovery
+  `modules.translation` is true (sets `Capabilities.translation`), the member's
+  `can_generate` for ordering, v2 routes only; any 501 hides it. Order: P10a → P10b → P10c →
+  P10d.*
+  - [ ] **P10a: Translated episodes play** (M). `GET /api/v2/translation/feeds/{id}` marks a
+    show's translated episodes in one request; the episode screen lists its translations
+    (`/translation/episodes/{id}`: language, status, "played", "{time} left"), and a finished
+    one plays as its own item (`stream_url`, or `playback-info` kind `translation`) with the
+    position on the server (`PUT /me/progress/translation/{id}`), resumed from Continue
+    Listening and the widget. The server's `notice` is shown wherever a translation is offered
+    or playing (the row and Now Playing's info). Not in Up Next by default; downloads of a
+    translation only if the server allows them. *Files:* `OwnAudioKit` (a `Translation.swift`
+    copied from the Mac's `PodcastTranslateAPI` shape, on v2), `PodcastLibrary` (the source's
+    capability, a translation item), `Episodes/InboxView.swift` (`EpisodeView`), the player.
+    *Tests:* decoding, the capability on/off, progress saved under the translation's id; UI
+    test on canary with an existing translation.
+  - [ ] **P10b: Order a translation** (M). **Translate** on an episode with a transcript opens a
+    sheet: language (only languages with a voice; "No voice for this language yet."), the voice
+    model cards when `GET /narration/voice-tiers` has two or more tiers (Preview badge, "About
+    $X per hour of audio", Listen from `sample_url` only, one sample at a time, the episode
+    paused and not resumed by itself), the voice, then the exact quote (`…/quote`): price,
+    "{count} characters · charged to your family's credit", the server's notice and "The price
+    shown is the most you pay. You pay only for what is actually made." — then Translate. A
+    `200` (already made) opens that translation. The row follows the job over `/events`
+    (`translation`) or polls while shown. Refusals by problem `code`: `insufficient_credit` →
+    "There isn't enough credit in the family for this." (no pointer to where it is bought, as
+    the summaries already do), `daily_cap_reached` with the limit from the answer,
+    `too_many_jobs`, `email_unverified`, a withdrawn voice model (re-read tiers, default,
+    re-quote). A failed translation says what was charged. *Tests:* each code; the no-picker
+    path; quote invalidation on every change; live quote per tier, never starting a job.
+  - [ ] **P10c: Unfollowing a show with translations** (S). Before Unfollow, `GET
+    /translation/feeds/{id}/count`: when it is above 0, the confirmation says the translations
+    go too. *Tests:* the dialog text with 0 and 3.
+  - [ ] **P10d: Store texts and the guide** (S). `guide/episode.md` and `guide/own-audio.md`:
+    translations, only what ships. `AppStore/README.md`: translations may enter the
+    description once tried; `review_notes.txt` unchanged (the review account's server has no
+    translation module). **Review risk:** ordering a paid service with credit bought outside
+    the app; nothing is sold or linked in the app.
 - [ ] **P11: Platform.** CarPlay (New Episodes, Queue, Shows, Now Playing with chapters), the
   widget (new episodes / up next), Siri ("Play *show* in own.podcast",
   "What's new in own.podcast"), iPad split view — each copied from the books app and adapted.
