@@ -25,6 +25,13 @@ itself when it opens and, if iOS allows, every hour or so in the background.
 If you don't want a show's new episodes here, turn off **Show in New Episodes** in its
 [Show Settings](shows.md#show-settings).
 
+## Before you follow a show
+
+With no shows followed, New Episodes shows **Follow Your First Show**: **Find a Show** opens
+search, **Add a Feed by Address** follows a show by its feed. With an own.audio account it also
+links to the web app, where **Podcasts → Follow** does the same; shows followed there appear
+here. The **+** button at the top (**Add a Show**) is always there.
+
 ## Swipes
 
 - Swipe right: **Played** (or **Unplayed** if it is already played).

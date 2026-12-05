@@ -6836,6 +6836,52 @@
         }
       }
     },
+    "Follow Your First Show": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začněte odebírat první pořad"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začnite odoberať prvú reláciu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kövesse első műsorát"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge deiner ersten Sendung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez votre première émission"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue tu primer programa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui il tuo primo programma"
+          }
+        }
+      }
+    },
     "Follow a few shows, and shows like them appear here.": {
       "localizations": {
         "cs": {
@@ -9780,6 +9826,52 @@
         }
       }
     },
+    "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem přicházejí nové epizody pořadů, které odebíráte. Najděte pořad podle názvu, nebo přidejte jakýkoli podcast podle adresy jeho kanálu."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem prichádzajú nové epizódy relácií, ktoré odoberáte. Nájdite reláciu podľa názvu alebo pridajte akýkoľvek podcast podľa adresy jeho kanála."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ide érkeznek a követett műsorok új epizódjai. Keressen műsort név szerint, vagy adjon hozzá bármilyen podcastot a csatornája címével."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier landen neue Folgen der Sendungen, denen du folgst. Finde eine Sendung über ihren Namen oder füge einen Podcast über seine Feed-Adresse hinzu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux épisodes des émissions que vous suivez arrivent ici. Cherchez une émission par son nom, ou ajoutez un podcast par l’adresse de son flux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí llegan los episodios nuevos de los programas que sigues. Busca un programa por su nombre o añade cualquier pódcast por la dirección de su feed."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui arrivano i nuovi episodi dei programmi che segui. Cerca un programma per nome o aggiungi un podcast dall’indirizzo del suo feed."
+          }
+        }
+      }
+    },
     "Newest %lld": {
       "localizations": {
         "cs": {
@@ -11022,6 +11114,52 @@
         }
       }
     },
+    "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na %@ v prohlížeči udělá totéž Podcasty → Odebírat; pořady odebírané tam se objeví i tady."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na %@ v prehliadači urobí to isté Podcasty → Odoberať; relácie odoberané tam sa objavia aj tu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) %@ oldalon böngészőben a Podcastok → Követés ugyanezt teszi; az ott követett műsorok itt is megjelennek."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf %@ im Browser geht das genauso unter Podcasts → Folgen; dort gefolgte Sendungen erscheinen auch hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur %@ dans un navigateur, Podcasts → Suivre fait de même ; les émissions suivies là-bas apparaissent ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En %@, desde un navegador, Pódcasts → Seguir hace lo mismo; los programas que sigas allí aparecen aquí."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su %@ in un browser, Podcast → Segui fa lo stesso; i programmi seguiti lì compaiono qui."
+          }
+        }
+      }
+    },
     "On Mobile Data": {
       "localizations": {
         "cs": {
@@ -11156,6 +11294,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Con i dati cellulare si riproducono solo gli episodi scaricati. Puoi cambiarlo in Impostazioni."
+          }
+        }
+      }
+    },
+    "Open %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ megnyitása"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri %@"
           }
         }
       }

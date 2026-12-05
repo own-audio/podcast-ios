@@ -6,6 +6,14 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-05
+
+### Added
+
+- With no shows followed, New Episodes shows **Follow Your First Show**: Find a Show, Add a
+  Feed by Address and, with an own.audio account, a link to the web app, where Podcasts → Follow
+  does the same. A **+** (Add a Show) is in New Episodes' toolbar.
+
 ### Changed
 
 - Slovak, Hungarian, German, French, Spanish and Italian use the same words as the other own.audio apps and the web: shared sentences read the same, French and Italian use the typographic apostrophe, and summary, sleep timer, two-factor code and Low Data Mode have one name per language (`scripts/translations/`, catalogs regenerated).

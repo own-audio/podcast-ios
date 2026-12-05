@@ -423,7 +423,11 @@
   "Or create an account with your email.": "Oppure crea un account con la tua e-mail.",
   "Or sign in with your email.": "Oppure accedi con la tua e-mail.",
   "Sign In to own.audio": "Accedi a own.audio",
-  "Try the Demo Library": "Prova la libreria demo"
+  "Try the Demo Library": "Prova la libreria demo",
+  "Follow Your First Show": "Segui il tuo primo programma",
+  "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": "Qui arrivano i nuovi episodi dei programmi che segui. Cerca un programma per nome o aggiungi un podcast dall’indirizzo del suo feed.",
+  "Open %@": "Apri %@",
+  "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": "Su %@ in un browser, Podcast → Segui fa lo stesso; i programmi seguiti lì compaiono qui."
  },
  "plurals": {
   "%lld min saved": {

@@ -423,7 +423,11 @@
   "Or create an account with your email.": "Vagy hozzon létre fiókot az e-mail-címével.",
   "Or sign in with your email.": "Vagy jelentkezzen be az e-mail-címével.",
   "Sign In to own.audio": "Bejelentkezés az own.audióba",
-  "Try the Demo Library": "Bemutató könyvtár kipróbálása"
+  "Try the Demo Library": "Bemutató könyvtár kipróbálása",
+  "Follow Your First Show": "Kövesse első műsorát",
+  "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": "Ide érkeznek a követett műsorok új epizódjai. Keressen műsort név szerint, vagy adjon hozzá bármilyen podcastot a csatornája címével.",
+  "Open %@": "%@ megnyitása",
+  "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": "A(z) %@ oldalon böngészőben a Podcastok → Követés ugyanezt teszi; az ott követett műsorok itt is megjelennek."
  },
  "plurals": {
   "%lld min saved": {

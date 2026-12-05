@@ -434,6 +434,10 @@ cs = {
  "Or sign in with your email.": "Nebo se přihlaste e-mailem.",
  "Sign In to own.audio": "Přihlásit se k own.audio",
  "Try the Demo Library": "Vyzkoušet ukázkovou knihovnu",
+ "Follow Your First Show": "Začněte odebírat první pořad",
+ "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": "Sem přicházejí nové epizody pořadů, které odebíráte. Najděte pořad podle názvu, nebo přidejte jakýkoli podcast podle adresy jeho kanálu.",
+ "Open %@": "Otevřít %@",
+ "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": "Na %@ v prohlížeči udělá totéž Podcasty → Odebírat; pořady odebírané tam se objeví i tady.",
 }
 # Plural keys: en variations (one/other) and cs (one/few/many/other).
 plurals = {

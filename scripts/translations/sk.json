@@ -423,7 +423,11 @@
   "Or create an account with your email.": "Alebo si účet vytvorte e-mailom.",
   "Or sign in with your email.": "Alebo sa prihláste e-mailom.",
   "Sign In to own.audio": "Prihlásiť sa do own.audio",
-  "Try the Demo Library": "Vyskúšať ukážkovú knižnicu"
+  "Try the Demo Library": "Vyskúšať ukážkovú knižnicu",
+  "Follow Your First Show": "Začnite odoberať prvú reláciu",
+  "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": "Sem prichádzajú nové epizódy relácií, ktoré odoberáte. Nájdite reláciu podľa názvu alebo pridajte akýkoľvek podcast podľa adresy jeho kanála.",
+  "Open %@": "Otvoriť %@",
+  "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": "Na %@ v prehliadači urobí to isté Podcasty → Odoberať; relácie odoberané tam sa objavia aj tu."
  },
  "plurals": {
   "%lld min saved": {

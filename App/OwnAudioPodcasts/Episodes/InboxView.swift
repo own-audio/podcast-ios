@@ -8,6 +8,7 @@ import SwiftUI
 struct InboxView: View {
     @Environment(AppModel.self) private var model
     @State private var isShowingSettings = false
+    @State private var isAdding = false
 
     var body: some View {
         List {
@@ -23,7 +24,12 @@ struct InboxView: View {
         }
         .listStyle(.plain)
         .overlay {
-            if model.visibleInbox.isEmpty {
+            if model.visibleShows.isEmpty, !model.isOffline {
+                ScrollView {
+                    FollowShowsGuide()
+                        .padding(Theme.Spacing.screenEdge)
+                }
+            } else if model.visibleInbox.isEmpty {
                 ContentUnavailableView {
                     Label("No New Episodes", systemImage: "tray")
                 } description: {
@@ -39,6 +45,9 @@ struct InboxView: View {
                 ToolbarItem(placement: .topBarLeading) { SourceMenu() }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                // Following a show is always a tap away, not only from the Shows tab.
+                Button { isAdding = true } label: { Label("Add a Show", systemImage: "plus") }
+                    .accessibilityIdentifier("inbox.add")
                 Toggle(isOn: Binding(get: { model.settings.offlineMode }, set: { model.setOfflineMode($0) })) {
                     Label("Offline Mode", systemImage: model.settings.offlineMode ? "wifi.slash" : "wifi")
                 }
@@ -49,6 +58,7 @@ struct InboxView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings) { SettingsView() }
+        .sheet(isPresented: $isAdding) { AddFeedView() }
     }
 }
 
