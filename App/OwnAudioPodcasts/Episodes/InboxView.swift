@@ -131,6 +131,7 @@ struct EpisodeView: View {
                 }
                 .font(.subheadline)
                 EpisodeSummarySection(item: item)
+                EpisodeTranslationsSection(item: item)
                 if !episode.chapters.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
                         Text("Chapters").font(.headline)

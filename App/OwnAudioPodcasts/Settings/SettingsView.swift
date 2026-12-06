@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isAddingServer = false
     @State private var removing: ServerRecord?
+    @State private var isImporting = false
 
     /// Green when an address answers, orange when none does, grey while unknown.
     private func connectionDot(_ server: ServerRecord) -> some View {
@@ -46,6 +47,25 @@ struct SettingsView: View {
                     Text("Servers")
                 } footer: {
                     Text("Shows you follow on this device need no server. A server adds its own shows; a gPodder account keeps this device's in step with your other players.")
+                }
+                Section {
+                    Button { isImporting = true } label: { Label("Import from Another App", systemImage: "square.and.arrow.down") }
+                        .accessibilityIdentifier("settings.importOPML")
+                    ForEach(model.exportSources, id: \.self) { ref in
+                        let export = model.opmlExport(for: ref)
+                        ShareLink(item: export, preview: SharePreview(export.fileName)) {
+                            if model.exportSources.count > 1 {
+                                Label("Export Shows from \(model.sourceName(ref))", systemImage: "square.and.arrow.up")
+                            } else {
+                                Label("Export Shows", systemImage: "square.and.arrow.up")
+                            }
+                        }
+                        .accessibilityIdentifier("settings.exportOPML.\(ref.id)")
+                    }
+                } header: {
+                    Text("Other Podcast Apps")
+                } footer: {
+                    Text("Bring your shows over from another podcast app with the OPML file it exports, or export yours as one to take them elsewhere.")
                 }
                 Section {
                     NavigationLink {
@@ -131,6 +151,7 @@ struct SettingsView: View {
             .onChange(of: settings.skipBackwardSecs) { model.applyPlaybackSettings() }
             .onChange(of: settings.smartRewind) { model.applyPlaybackSettings() }
             .sheet(isPresented: $isAddingServer) { AddServerView() }
+            .opmlFilePicker(isPresented: $isImporting)
             .confirmationDialog("Remove \(removing?.displayName ?? "")?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), titleVisibility: .visible, presenting: removing) { server in
                 Button("Remove", role: .destructive) { Task { await model.removeServer(server.id) } }
             } message: { server in

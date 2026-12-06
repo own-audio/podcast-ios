@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<opml version="1.0">
+  <head>
+    <title>Pocket Casts Feeds</title>
+  </head>
+  <body>
+    <outline text="feeds">
+      <outline type="rss" text="99% Invisible" xmlUrl="https://feeds.example.org/99percentinvisible" />
+      <outline type="rss" text="Song Exploder" xmlUrl="https://feeds.example.org/songexploder" />
+      <outline type="rss" text="Pocket Casts private feed" xmlUrl="https://refresh.pocketcasts.example/user/abc123.xml" />
+    </outline>
+  </body>
+</opml>

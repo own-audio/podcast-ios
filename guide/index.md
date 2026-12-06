@@ -33,8 +33,8 @@ server doesn't support isn't there. [Servers and sync](servers.md) has the detai
 
 ## What's in this guide
 
-- [Getting started](getting-started.md): the first screen, following your first show, adding a
-  server, the public demo.
+- [Getting started](getting-started.md): the first screen, following your first show, moving
+  your shows from another app, adding a server, the public demo.
 - [New Episodes](new-episodes.md): the first tab, and what you can do with an episode in a list.
 - [An episode's page](episode.md): notes, chapters, Play Next and Play Later, downloading.
 - [Shows](shows.md): your shows, a show's page, and each show's own settings.
@@ -43,7 +43,8 @@ server doesn't support isn't there. [Servers and sync](servers.md) has the detai
 - [Up Next](up-next.md): your queue.
 - [Downloads and Offline Mode](downloads.md): downloads, rules per show, storage, mobile data.
 - [Servers and sync](servers.md): what each kind of server adds, and the server page.
-- [own.audio extras](own-audio.md): the family, devices, listening time, summaries.
+- [own.audio extras](own-audio.md): the family, devices, listening time, summaries,
+  translations.
 - [Settings](settings.md): every setting and its default.
 - [Lock screen, widget and Siri](system.md)
 - [iPad and Mac](ipad.md): keyboard shortcuts, and the app on a Mac

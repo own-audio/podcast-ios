@@ -68,9 +68,12 @@ extension AppModel {
     }
 
     /// `ownpodcast://play/<id>` from the widget; `feed://`, `podcast://`
-    /// and `pcast://` from a web page or another app, to follow a show.
+    /// and `pcast://` from a web page or another app, to follow a show; an OPML file from
+    /// Files or another app's share sheet, to import its shows.
     func open(_ url: URL) async {
-        if let id = WidgetSnapshot.episodeId(from: url) {
+        if url.isFileURL {
+            openOPMLFile(url)
+        } else if let id = WidgetSnapshot.episodeId(from: url) {
             await playLink(id)
         } else if ["feed", "podcast", "pcast"].contains(url.scheme?.lowercased() ?? "") {
             pendingFeedAddress = url.absoluteString
@@ -85,6 +88,16 @@ extension AppModel {
         }
         if let known = inbox.first(where: { $0.id == id }) ?? downloads.episodes[id]?.item {
             await play(known)
+            return
+        }
+        // A translation is known only to the player: the last one played comes back from disk.
+        if SourcedEpisode.parse(id)?.1.translationId != nil {
+            await restoreLastPlayed()
+            if nowPlaying?.id == id {
+                engine.play()
+            } else {
+                actionError = String(localized: "That episode is not here any more.")
+            }
             return
         }
         guard let (ref, key) = SourcedEpisode.parse(id), let source = source(ref),

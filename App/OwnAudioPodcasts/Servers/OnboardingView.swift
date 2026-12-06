@@ -6,6 +6,7 @@ struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @State private var sheet: Sheet?
     @State private var isTryingDemo = false
+    @State private var isImporting = false
     @State private var errorMessage: String?
 
     private enum Sheet: Identifiable {
@@ -50,6 +51,11 @@ struct OnboardingView: View {
                         }
                         .buttonStyle(.bordered)
                         .accessibilityIdentifier("welcome.feed")
+                        Button { isImporting = true } label: {
+                            Label("Import from Another App", systemImage: "square.and.arrow.down").frame(maxWidth: .infinity, minHeight: Theme.minTarget)
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("welcome.importOPML")
                         Button { sheet = .server } label: {
                             Label("Add a Server", systemImage: "server.rack").frame(maxWidth: .infinity, minHeight: Theme.minTarget)
                         }
@@ -67,6 +73,8 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        // This screen goes away with the first show followed; the import screen must outlive it.
+        .opmlFilePicker(isPresented: $isImporting, fromRoot: true)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .search:

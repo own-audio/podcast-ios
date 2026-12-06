@@ -223,6 +223,8 @@ public struct WithIncluded<Record: Decodable & Sendable>: Decodable, Sendable {
 
 public enum ItemKind: String, Sendable, Codable {
     case track, album, contributor, book, episode
+    /// A translated episode, by the translation's id (servers with `modules.translation`).
+    case translation
 }
 
 public struct Favourite: Decodable, Sendable, Equatable {

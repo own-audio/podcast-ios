@@ -319,6 +319,7 @@ struct AddFeedView: View {
     @State private var target: SourceRef = .phone
     @State private var isWorking = false
     @State private var error: String?
+    @State private var isImporting = false
 
     var body: some View {
         NavigationStack {
@@ -345,7 +346,18 @@ struct AddFeedView: View {
                 if let error {
                     Text(error).foregroundStyle(Theme.Colors.error).accessibilityIdentifier("addFeed.error")
                 }
+                // The first-run screen has its own button: an import from here would close
+                // with that screen as soon as the first show is in.
+                if !model.isEmpty {
+                    Section {
+                        Button { isImporting = true } label: { Label("Import from Another App", systemImage: "square.and.arrow.down") }
+                            .accessibilityIdentifier("addFeed.importOPML")
+                    } footer: {
+                        Text("An OPML file exported from another podcast app: all its shows at once.")
+                    }
+                }
             }
+            .opmlFilePicker(isPresented: $isImporting)
             .navigationTitle("Add a Show")
             // The source on the switch, when it takes new shows.
             .onAppear { if let active = model.activeSource, model.followTargets.contains(active) { target = active } }

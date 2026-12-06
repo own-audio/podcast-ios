@@ -77,6 +77,35 @@ Where it does, the [episode's page](episode.md) has a **Summary** section:
 Summaries are written in the app's language. If the family's credit is too low, or the day's
 limit for paid work is reached, the app says so.
 
+## Translated episodes
+
+An own.audio server can translate an episode into another language and read it in a
+synthetic voice. It works from the transcript the show publishes, so only episodes that have a
+transcript can be translated. Where the server doesn't translate, or the episode has no
+transcript, none of this appears.
+
+Where it does, the [episode's page](episode.md) has a **Translations** section:
+
+- Each translation the family has is listed with its language and length (or the time left, or
+  **Played**). Tap it to play it; tap it again to pause. It plays as its own episode, in the
+  [player](player.md) like any other, marked **Machine translation · AI voice** with the
+  server's note that it is for personal listening. It isn't added to Up Next, and it can't be
+  downloaded.
+- One still being made shows **Translating…**, **Narrating…** or **Finishing up…**; the page
+  checks again every few seconds while it is open, and the translation turns playable when it
+  is done. One that failed is listed quietly with what it cost: nothing, or the part already
+  made.
+- **Translate this episode** (or **Translate to another language**) opens a sheet: pick the
+  **Language** and the **Voice**, and the exact **Price** for this episode appears, with the
+  number of characters and the server's note on personal use. The price shown is the most you
+  pay; you pay only for what is actually made. **Translate** asks once more with the price,
+  and the translation is paid from the family's credit. If it was made before, in the same
+  language and voice, you get that one and nothing new is charged.
+
+Where you are in a translation is kept on the server for the whole family. If the family's
+credit is too low, the day's limit for paid work is reached, another narration or translation
+is still being made, or your email address isn't confirmed yet, the app says so.
+
 ## Discover from your server
 
 An own.audio server with a podcast catalog takes over [Discover](discover.md): its

@@ -14,6 +14,15 @@ Your servers, each with its kind and user name, and a dot for whether it answers
 its [server page](servers.md#the-server-page); swipe one to the left to remove it.
 **Add a Server** adds another. Shows you follow on this device need no server.
 
+## Other Podcast Apps
+
+- **Import from Another App** picks an OPML file another podcast app exported and follows its
+  shows here; see [Move your shows from another app](getting-started.md#move-your-shows-from-another-app).
+- **Export Shows** shares the shows you follow as an OPML 2.0 file, which other podcast apps
+  import: save it to Files, AirDrop it or send it. With shows on more than one source there is
+  one **Export Shows from …** per source (**This Device**, or a server's name). Only shows
+  with a feed address are in the file.
+
 ## Downloads and Offline Mode
 
 | Setting | Default | What it does |

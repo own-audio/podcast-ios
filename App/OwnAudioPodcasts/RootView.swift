@@ -40,6 +40,9 @@ struct RootView: View {
         .sheet(isPresented: Binding(get: { model.pendingFeedAddress != nil && model.hasLoaded }, set: { if !$0 { model.pendingFeedAddress = nil } })) {
             AddFeedView(address: model.pendingFeedAddress ?? "")
         }
+        .sheet(item: Binding(get: { model.hasLoaded ? model.pendingOPML : nil }, set: { model.pendingOPML = $0 })) { pending in
+            OPMLImportView(document: pending.document)
+        }
         .fullScreenCover(isPresented: $isShowingPlayer) {
             // On a Mac (an iPad app there) the cover is not given the window's environment: a view
             // in the player that reads the model ended the app. Passed in on purpose.

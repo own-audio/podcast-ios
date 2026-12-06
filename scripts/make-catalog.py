@@ -438,6 +438,58 @@ cs = {
  "New episodes of the shows you follow land here. Find a show by name, or add any podcast by its feed address.": "Sem přicházejí nové epizody pořadů, které odebíráte. Najděte pořad podle názvu, nebo přidejte jakýkoli podcast podle adresy jeho kanálu.",
  "Open %@": "Otevřít %@",
  "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": "Na %@ v prohlížeči udělá totéž Podcasty → Odebírat; pořady odebírané tam se objeví i tady.",
+ "A narration or translation is already being made for your family. Wait for it to finish.": "Pro vaši rodinu se už vytváří jedno namlouvání nebo překlad. Počkejte, až skončí.",
+ "Confirm your email address first.": "Nejdřív potvrďte svou e-mailovou adresu.",
+ "Couldn't price this translation.": "Cenu překladu se nepodařilo zjistit.",
+ "Couldn't start that translation.": "Překlad se nepodařilo spustit.",
+ "Failed": "Selhalo",
+ "Finishing up…": "Dokončování…",
+ "It appears under the episode when it's ready.": "Až bude hotový, objeví se pod epizodou.",
+ "It's translated from the transcript the podcast publishes, then narrated in the voice you pick.": "Přeloží se z přepisu, který podcast zveřejňuje, a namluví hlasem, který si vyberete.",
+ "It's under the episode. Nothing new was charged.": "Najdete ho pod epizodou. Nic dalšího se neúčtovalo.",
+ "Language": "Jazyk",
+ "Machine translation · AI voice": "Strojový překlad · hlas AI",
+ "Narrating…": "Namlouvání…",
+ "No voice for this language yet.": "Pro tento jazyk zatím není k dispozici hlas.",
+ "Paid from your family's credit.": "Platí se z kreditu vaší rodiny.",
+ "Play the %@ translation": "Přehrát překlad (%@)",
+ "Price": "Cena",
+ "The price shown is the most you pay. You pay only for what is actually made.": "Uvedená cena je nejvyšší možná. Zaplatíte jen za to, co se skutečně vytvoří.",
+ "This translation is already made": "Tento překlad už existuje",
+ "Translate": "Přeložit",
+ "Translate for %@?": "Přeložit za %@?",
+ "Translate this episode": "Přeložit tuto epizodu",
+ "Translate to another language": "Přeložit do jiného jazyka",
+ "Translating…": "Překládání…",
+ "Translation started": "Překlad byl spuštěn",
+ "Translations": "Překlady",
+ "Voice": "Hlas",
+ "You can't order paid work in this family.": "V této rodině nemůžete objednávat placenou práci.",
+ "You haven't been charged.": "Nic vám nebylo účtováno.",
+ "You were charged %@ for the part already made; the rest of the reserved credit was released.": "Za již hotovou část vám bylo účtováno %@, zbytek rezervovaného kreditu byl uvolněn.",
+ "Import Shows": "Import pořadů",
+ "Import from Another App": "Importovat z jiné aplikace",
+ "Select All": "Vybrat vše",
+ "Select None": "Zrušit výběr",
+ "Following": "Odebíráte",
+ "You already follow every show in this file here.": "Všechny pořady z tohoto souboru už tady odebíráte.",
+ "Shows you already follow here are marked and left out. Each one is added the way Add a Show adds it: by its feed.": "Pořady, které tady už odebíráte, jsou označené a vynechají se. Každý se přidá stejně jako přes Přidat pořad: podle svého kanálu.",
+ "Adding %lld of %lld…": "Přidávám %lld z %lld…",
+ "A show that can't be added doesn't stop the others.": "Pořad, který nejde přidat, ostatní nezastaví.",
+ "Couldn't Add · %lld": "Nepodařilo se přidat · %lld",
+ "A feed that has moved or closed can't be followed from here. Try its show in Discover, or ask its publisher for the new address.": "Kanál, který se přestěhoval nebo skončil, odsud odebírat nejde. Zkuste jeho pořad najít v Objevovat, nebo se zeptejte autora na novou adresu.",
+ "Added · %lld": "Přidáno · %lld",
+ "Already Following · %lld": "Už odebíráte · %lld",
+ "An OPML file exported from another podcast app: all its shows at once.": "Soubor OPML vyexportovaný z jiné podcastové aplikace: všechny její pořady najednou.",
+ "Export Shows": "Exportovat pořady",
+ "Export Shows from %@": "Exportovat pořady: %@",
+ "Other Podcast Apps": "Jiné podcastové aplikace",
+ "Bring your shows over from another podcast app with the OPML file it exports, or export yours as one to take them elsewhere.": "Přeneste si pořady z jiné podcastové aplikace pomocí souboru OPML, který vyexportuje, nebo své pořady do takového souboru vyexportujte a vezměte si je jinam.",
+ "Not a podcast feed": "Není to podcastový kanál",
+ "The feed can't be reached": "Kanál není dostupný",
+ "That file can't be read.": "Tento soubor nejde přečíst.",
+ "That file has no podcast feeds in it.": "V tomto souboru nejsou žádné podcastové kanály.",
+ "That file is not a list of podcasts (OPML).": "Tento soubor není seznam podcastů (OPML).",
 }
 # Plural keys: en variations (one/other) and cs (one/few/many/other).
 plurals = {
@@ -446,14 +498,44 @@ plurals = {
  "%lld members": {"en": {"one": "%lld member", "other": "%lld members"}, "cs": {"one": "%lld člen", "few": "%lld členové", "many": "%lld člena", "other": "%lld členů"}},
  "%lld Episodes": {"en": {"one": "%lld Episode", "other": "%lld Episodes"}, "cs": {"one": "%lld epizoda", "few": "%lld epizody", "many": "%lld epizody", "other": "%lld epizod"}},
  "Retry %lld Failed": {"en": {"one": "Retry %lld Failed", "other": "Retry %lld Failed"}, "cs": {"one": "Zkusit znovu %lld neúspěšné", "few": "Zkusit znovu %lld neúspěšná", "many": "Zkusit znovu %lld neúspěšného", "other": "Zkusit znovu %lld neúspěšných"}},
+ "%lld characters · charged to your family's credit": {"en": {"one": "%lld character · charged to your family's credit", "other": "%lld characters · charged to your family's credit"}, "cs": {"one": "%lld znak · hradí se z kreditu rodiny", "few": "%lld znaky · hradí se z kreditu rodiny", "many": "%lld znaku · hradí se z kreditu rodiny", "other": "%lld znaků · hradí se z kreditu rodiny"}},
+ "%lld shows in this file": {"en": {"one": "%lld show in this file", "other": "%lld shows in this file"}, "cs": {"one": "%lld pořad v souboru", "few": "%lld pořady v souboru", "many": "%lld pořadu v souboru", "other": "%lld pořadů v souboru"}},
 }
 def unit(v, state="translated"): return {"stringUnit": {"state": state, "value": v}}
 LANGS = ("sk", "hu", "de", "fr", "es", "it")
 REVIEWED = set(LANGS)
 more = {lang: json.load(open(f"scripts/translations/{lang}.json")) for lang in LANGS}
-def other(lang, v): return unit(v, "translated" if lang in REVIEWED else "needs_review")
+# Keys written by machine and not yet reviewed in the six languages above: marked needs_review
+# there until someone has (then delete them from this set). Czech is written by hand.
+UNREVIEWED = {
+ "Import Shows",
+ "Import from Another App",
+ "Select All",
+ "Select None",
+ "Following",
+ "You already follow every show in this file here.",
+ "Shows you already follow here are marked and left out. Each one is added the way Add a Show adds it: by its feed.",
+ "Adding %lld of %lld…",
+ "A show that can't be added doesn't stop the others.",
+ "Couldn't Add · %lld",
+ "A feed that has moved or closed can't be followed from here. Try its show in Discover, or ask its publisher for the new address.",
+ "Added · %lld",
+ "Already Following · %lld",
+ "An OPML file exported from another podcast app: all its shows at once.",
+ "Export Shows",
+ "Export Shows from %@",
+ "Other Podcast Apps",
+ "Bring your shows over from another podcast app with the OPML file it exports, or export yours as one to take them elsewhere.",
+ "Not a podcast feed",
+ "The feed can't be reached",
+ "That file can't be read.",
+ "That file has no podcast feeds in it.",
+ "That file is not a list of podcasts (OPML).",
+ "%lld shows in this file",
+}
+def other(lang, v, key=None): return unit(v, "translated" if lang in REVIEWED and key not in UNREVIEWED else "needs_review")
 def add_others(localizations, section, key):
-    for lang in LANGS: localizations[lang] = other(lang, more[lang][section][key])
+    for lang in LANGS: localizations[lang] = other(lang, more[lang][section][key], key)
 strings = {}
 for key, value in cs.items():
     strings[key] = {"localizations": {"cs": unit(value)}}
@@ -462,7 +544,7 @@ for key, value in cs.items():
 for key, forms in plurals.items():
     strings[key] = {"localizations": {lang: {"variations": {"plural": {k: unit(v) for k, v in f.items()}}} for lang, f in forms.items()}}
     for lang in LANGS:
-        strings[key]["localizations"][lang] = {"variations": {"plural": {k: other(lang, v) for k, v in more[lang]["plurals"][key].items()}}}
+        strings[key]["localizations"][lang] = {"variations": {"plural": {k: other(lang, v, key) for k, v in more[lang]["plurals"][key].items()}}}
 catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
 json.dump(catalog, open("App/OwnAudioPodcasts/Localizable.xcstrings", "w"), ensure_ascii=False, indent=2)
 info = {"sourceLanguage": "en", "version": "1.0", "strings": {

@@ -82,6 +82,20 @@ struct PlayerView: View {
                     if let show = model.nowPlayingShow {
                         Text(Mojibake.repair(show.title)).font(.subheadline).foregroundStyle(Theme.Colors.muted).lineLimit(1)
                     }
+                    if model.isTranslation(item) {
+                        // A translation says so wherever it plays, with the server's own notice.
+                        Label("Machine translation · AI voice", systemImage: "translate")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.tint)
+                            .accessibilityIdentifier("player.translationBadge")
+                        if let notice = item.episode.description, !notice.isEmpty {
+                            Text(notice)
+                                .font(.caption)
+                                .foregroundStyle(Theme.Colors.muted)
+                                .multilineTextAlignment(.center)
+                                .accessibilityIdentifier("player.translationNotice")
+                        }
+                    }
                     if engine.hasChapters {
                         Button { sheet = .chapters } label: {
                             HStack(spacing: Theme.Spacing.xs) {

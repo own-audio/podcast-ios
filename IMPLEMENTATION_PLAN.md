@@ -294,8 +294,13 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   `ownpodcast://` links.
   *Links done 2026-10-18, and Search also finds your own shows and episodes. Discover done
   2026-10-19: the own.audio catalogue (categories with counts, browse, search, More Like Your
-  Shows, Similar Shows) where a server has it, else Apple's genre charts and search. Still to do:
-  the Podcast Index with the listener's own key, OPML.*
+  Shows, Similar Shows) where a server has it, else Apple's genre charts and search. OPML done
+  2026-12-06, in the app for every source (no server work): import from Files, the share sheet
+  or the first-run screen into a preview (shows already followed marked, Follow On where there
+  is a choice), followed four at a time from the phone and two at a time on a server, with a
+  result per show; export of each source's shows as OPML 2.0 from Settings. Parser and writer
+  in FeedKit (`OPML.swift`), the import logic in PodcastLibrary (`OPMLImport.swift`). Still to
+  do: the Podcast Index with the listener's own key.*
 - [ ] **P10: own.audio extras.** The family (shows shared with the household, members,
   invites — copied from the books app), server-side storing of episodes, and **translation**:
   on hosted servers with the module, quote an episode in a language, start, follow the job,
@@ -324,6 +329,11 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
     capability, a translation item), `Episodes/InboxView.swift` (`EpisodeView`), the player.
     *Tests:* decoding, the capability on/off, progress saved under the translation's id; UI
     test on canary with an existing translation.
+    *Mostly built 2026-12-06: the episode's list, playing as its own item
+    (`EpisodeKey.translation`, `playback-info` kind `translation`, position under
+    `/me/progress/translation/{id}`), the notice in the list and the player, the widget link.
+    Still open: marking translated episodes in a show's list (`/translation/feeds/{id}`), the
+    UI test on canary.*
   - [ ] **P10b: Order a translation** (M). **Translate** on an episode with a transcript opens a
     sheet: language (only languages with a voice; "No voice for this language yet."), the voice
     model cards when `GET /narration/voice-tiers` has two or more tiers (Preview badge, "About
@@ -338,6 +348,10 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
     `too_many_jobs`, `email_unverified`, a withdrawn voice model (re-read tiers, default,
     re-quote). A failed translation says what was charged. *Tests:* each code; the no-picker
     path; quote invalidation on every change; live quote per tier, never starting a job.
+    *Mostly built 2026-12-06: language (voiced only), voice, exact quote with its notice and
+    the price note, a confirmation with the price, refusals by `code`, "already made" told
+    apart, polling every 8 s while shown. Still open: the voice-model cards and samples (the
+    default tier is used), the daily cap's figure, `/events`.*
   - [ ] **P10c: Unfollowing a show with translations** (S). Before Unfollow, `GET
     /translation/feeds/{id}/count`: when it is above 0, the confirmation says the translations
     go too. *Tests:* the dialog text with 0 and 3.

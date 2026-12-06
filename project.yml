@@ -51,6 +51,22 @@ targets:
           - CFBundleURLName: audio.own.podcastplayer.feed
             # Not pcast: App Store Connect refuses it as reserved for Apple's own app.
             CFBundleURLSchemes: [feed, podcast]
+        # OPML subscription lists from other podcast apps, opened from Files or a share sheet.
+        # Some apps export them as .xml, hence public.xml as well; Alternate, so the app is
+        # never the default for XML. Files arrive as copies (not opened in place).
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: OPML
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.opml.opml, public.xml]
+        LSSupportsOpeningDocumentsInPlace: false
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.opml.opml
+            UTTypeDescription: OPML
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification:
+              public.filename-extension: [opml]
+              public.mime-type: [text/x-opml]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait

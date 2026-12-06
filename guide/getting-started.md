@@ -32,6 +32,8 @@ Under **Or listen without an account**:
 
 - **Find a Show** opens [Discover](discover.md): browse categories or search by name.
 - **Add a Feed by Address** follows a show by its RSS feed address.
+- **Import from Another App** brings over every show from another podcast app at once; see
+  [Move your shows from another app](#move-your-shows-from-another-app).
 - **Add a Server** adds an own.audio, Audiobookshelf or gPodder sync account.
 
 None of them is required before the others. Most people start with **Find a Show**.
@@ -71,6 +73,62 @@ When you tap a `feed://` or `podcast://` link in Safari or another app, own.podc
 With no server, every show is followed on **This Device**. If you have added a server that
 takes new shows (an Audiobookshelf account that may upload), a **Follow On** picker appears, so
 you can choose between this device and that server. See [Servers and sync](servers.md).
+
+## Move your shows from another app
+
+Most podcast apps can export the shows you follow as an **OPML** file, usually somewhere in
+their settings. own.podcast reads it and follows the same shows. Apple Podcasts has no export
+of its own; see [From Apple Podcasts](#from-apple-podcasts) below.
+
+1. Export the OPML file from the other app and save it to Files, or send it to this device.
+2. Open it in one of these ways:
+   - **Import from Another App** on the welcome screen, in **Add a Show** (the **+** on the
+     Shows tab), or in **Settings → Other Podcast Apps**, then pick the file.
+   - Tap the file in the Files app, or in Mail or Messages, and choose own.podcast from the
+     share sheet. Files ending in `.opml` and `.xml` both work.
+3. **Import Shows** lists every show in the file with its feed address. All are ticked except
+   the ones you already follow there, which say **Following**. Tap a show to leave it out, or
+   use **Select All** / **Select None**.
+4. With a server that takes new shows, **Follow On** picks where they go, as in Add a Show.
+5. Tap **Add**. The app follows the shows a few at a time, each by its feed, and shows how far
+   it is. A show that can't be added doesn't stop the others.
+
+At the end you see what was **Added**, what you were **Already Following** (including two
+lines of the file that turn out to be the same show), and what **Couldn't Add**, with the
+reason: **Not a podcast feed**, **The feed can't be reached**, or the server's answer. A feed
+that has moved or closed can't be followed from the file; look the show up in
+[Discover](discover.md) instead.
+
+Positions and played episodes don't come along: an OPML file lists only the shows.
+
+To take your shows to another app, use **Export Shows** in
+[Settings](settings.md#other-podcast-apps).
+
+### From Apple Podcasts
+
+Apple Podcasts can't save an OPML file, on the iPhone or on the Mac. On a Mac the list of your
+shows is still there, in Apple Podcasts' own library file, and one command in Terminal turns it
+into OPML. The Mac's Podcasts library is the same one your iPhone has when both use the same
+Apple Account.
+
+1. Open **Terminal** (Applications → Utilities).
+2. Paste this as one line and press Return:
+
+   ```sh
+   sqlite3 ~/Library/Group\ Containers/243LU875E5.groups.com.apple.podcasts/Documents/MTLibrary.sqlite "select '<?xml version=\"1.0\" encoding=\"UTF-8\"?><opml version=\"2.0\"><head><title>Apple Podcasts</title></head><body>' || group_concat('<outline type=\"rss\" text=\"' || replace(replace(replace(coalesce(ZTITLE, ''), '&', '&amp;'), '<', '&lt;'), '\"', '&quot;') || '\" xmlUrl=\"' || replace(ZFEEDURL, '&', '&amp;') || '\"/>', '') || '</body></opml>' from ZMTPODCAST where ZFEEDURL is not null" > ~/Desktop/apple-podcasts.opml
+   ```
+
+   It only reads the library; Apple Podcasts is not changed.
+3. If Terminal says **Operation not permitted**, macOS is protecting the other app's files:
+   allow Terminal in **System Settings → Privacy & Security → Full Disk Access**, then run the
+   line again. You can turn it off afterwards.
+4. **apple-podcasts.opml** is now on your Desktop. AirDrop it to your iPhone or iPad, or save it
+   to iCloud Drive, and open it in own.podcast as described above.
+
+The file can also list shows you once played but no longer follow. Untick them in **Import
+Shows**.
+
+Without a Mac, follow the shows one by one with [Find a Show](#follow-a-show-by-searching).
 
 ## Add a server
 

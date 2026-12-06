@@ -148,6 +148,8 @@ final class AppModel {
     var suggestions: [Suggestion]?
     /// A `feed://` or `podcast://` link opened the app: Add a Feed shows with it filled in.
     var pendingFeedAddress: String?
+    /// An OPML file was opened into the app: the import screen shows with its shows.
+    var pendingOPML: PendingOPML?
     @ObservationIgnored var reloadTask: Task<Void, Never>?
     /// False until a scene is on screen: a launch by CarPlay, a finished download or the
     /// background refresh opens no live-update streams.
@@ -544,7 +546,7 @@ final class AppModel {
 
     /// After the phone's subscriptions or positions changed: one gPodder sync a few seconds later,
     /// however many changes come in between.
-    private func scheduleSync() {
+    func scheduleSync() {
         guard !syncs.isEmpty, !isOffline else { return }
         syncTask?.cancel()
         syncTask = Task { [weak self] in
@@ -556,8 +558,10 @@ final class AppModel {
 
     // MARK: - Shows
 
+    /// `reload: false` leaves the lists and the gPodder sync to the caller: an import follows
+    /// many shows and reads the lists once at the end.
     @discardableResult
-    func follow(_ feedURL: URL, into ref: SourceRef = .phone) async throws -> SourcedShow {
+    func follow(_ feedURL: URL, into ref: SourceRef = .phone, reload: Bool = true) async throws -> SourcedShow {
         guard let source = source(ref) else { throw SourceError.notFound }
         let show: Show
         if case .library(_, let library) = ref, let abs = source as? AudiobookshelfPodcastSource {
@@ -565,8 +569,10 @@ final class AppModel {
         } else {
             show = try await source.follow(feedURL: feedURL)
         }
-        await reloadLists()
-        if ref == .phone { scheduleSync() }
+        if reload {
+            await reloadLists()
+            if ref == .phone { scheduleSync() }
+        }
         return SourcedShow(source: ref.serverId.map { .server($0) } ?? .phone, show: show)
     }
 
@@ -667,7 +673,8 @@ final class AppModel {
             start = newest.map { $0.played ? 0 : $0.positionMs } ?? 0
         }
         let show = show(for: item)
-        if start == 0, let skip = show?.settings.skipIntroSecs, skip > 0 { start = Int64(skip * 1000) }
+        // The show's intro length is the original's; a translation's runs to a different time.
+        if start == 0, item.episode.key.translationId == nil, let skip = show?.settings.skipIntroSecs, skip > 0 { start = Int64(skip * 1000) }
         do {
             let part: SpokenPart
             let duration = item.episode.durationMs ?? 0
@@ -917,6 +924,10 @@ final class AppModel {
 
     /// Per server, whether it offers summaries; asked once per launch.
     @ObservationIgnored private var summaryServers: [UUID: Bool] = [:]
+    /// Per server, whether it translates episodes, and the languages and voices it reads in;
+    /// asked once per launch (`Translations.swift`).
+    @ObservationIgnored var translationServers: [UUID: Bool] = [:]
+    @ObservationIgnored var translationChoicesByServer: [UUID: TranslationChoices] = [:]
 
     private func ownAudioClient(for item: SourcedEpisode) -> OwnAudioClient? {
         guard case .server(let id) = item.source else { return nil }

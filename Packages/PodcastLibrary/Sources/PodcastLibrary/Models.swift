@@ -156,6 +156,21 @@ public struct EpisodeKey: Codable, Sendable, Hashable, CustomStringConvertible {
         showId = String(text[..<bar])
         episodeId = String(text[text.index(after: bar)...])
     }
+
+    /// A translation of an episode plays as an item of its own: the show's, with the
+    /// translation's id behind a prefix no server's episode id has. Positions, the player and
+    /// the pending-progress queue then treat it like any episode; the source sends it to the
+    /// translation's own progress and stream.
+    public static func translation(showId: String, translationId: String) -> EpisodeKey {
+        EpisodeKey(showId: showId, episodeId: translationPrefix + translationId)
+    }
+
+    static let translationPrefix = "translation:"
+
+    /// The translation's id, when this key names one.
+    public var translationId: String? {
+        episodeId.hasPrefix(Self.translationPrefix) ? String(episodeId.dropFirst(Self.translationPrefix.count)) : nil
+    }
 }
 
 public struct Chapter: Codable, Sendable, Equatable {

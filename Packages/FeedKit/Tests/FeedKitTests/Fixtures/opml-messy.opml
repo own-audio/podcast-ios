@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>
+      My   Podcasts
+    </title>
+    <dateCreated>Mon, 01 Dec 2025 10:00:00 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="News">
+      <outline text="Europe">
+        <outline text="Le Monde &eacute;dition" type="rss" xmlUrl="https://example.fr/podcast.xml?a=1&b=2"/>
+        <outline text="   Spaced
+            Out   " xmlURL="  https://spaced.example.com/feed  "/>
+      </outline>
+      <outline text="Tom &amp;amp; Jerry&nbsp;Show" type="RSS" url="https://tj.example.com/rss"/>
+    </outline>
+    <outline title="gPodder Show" text="A long description of the show, not its name." type="rss" xmlUrl="feed://gpodder.example.net/feed.xml"/>
+    <outline text="Duplicate, http" type="rss" xmlUrl="http://feeds.example.com/workshop/"/>
+    <outline text="Duplicate, https" type="rss" xmlUrl="https://www.feeds.example.com/workshop"/>
+    <outline text="A web page" type="link" url="https://example.com/about"/>
+    <outline text="Broken address" type="rss" xmlUrl="javascript:alert(1)"/>
+    <outline text="Empty address" type="rss" xmlUrl=""/>
+    <outline type="rss" xmlUrl="https://untitled.example.com/rss"/>
+  </body>
+</opml>

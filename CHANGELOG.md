@@ -6,6 +6,43 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Translated episodes** (own.audio servers that translate, P10a–b): an episode with a
+  transcript has a **Translations** section listing the family's translations with their
+  language and length. A finished one plays as its own episode, marked **Machine translation ·
+  AI voice** with the server's personal-use notice, its position kept on the server for the
+  family (`/me/progress/translation/{id}`, written to the phone first like every position).
+  One being made shows its stage and the page asks again every 8 s while open; a failed one is
+  listed quietly with what it cost. **Translate this episode** picks a language and voice, shows
+  the exact quote and its notice, and orders after a confirmation with the price; refusals
+  (no credit, daily limit, a job already running, unconfirmed email, not allowed) are read
+  from the server's problem `code`. `OwnAudioKit/Translation.swift`, `EpisodeKey.translation`,
+  `Capabilities.translation` from discovery's `modules.translation`; strings in all seven
+  languages.
+- **OPML import and export** (P9), done in the app for every source, with no server work.
+  **Import from Another App** on the first-run screen, in Add a Show and in Settings → Other
+  Podcast Apps picks a file in Files; an `.opml` or `.xml` file opened from Files, Mail or a
+  share sheet opens the app with it (`CFBundleDocumentTypes`, `org.opml.opml` declared).
+  **Import Shows** lists the file's shows, ticked except those already followed (matched by
+  feed address across http/https, `www.` and a trailing slash), with **Follow On** where there
+  is more than one place; then follows them four at a time from the phone and two at a time on
+  a server, one failure never stopping the rest, and ends with what was added, already there,
+  and what couldn't be added and why. **Export Shows** in Settings shares each source's shows
+  as OPML 2.0. The parser (FeedKit `OPML.swift`) reads OPML 1.0 and 2.0: folders in folders,
+  outlines without `type`, Overcast's episodes inside shows left out, gPodder's `title` before
+  `text`, a byte-order mark, UTF-16, HTML entities, bare ampersands, `feed:`/`podcast:`
+  addresses, duplicates, a file cut off part way; tests on Apple-shortcut, Overcast, Pocket
+  Casts, AntennaPod and hand-made shapes, the import (duplicates, partial failures, the limit
+  on fetches at once) and an export round trip. New strings in Czech, and machine-written in
+  the other six languages, marked for review (`UNREVIEWED` in `scripts/make-catalog.py`).
+
+### Fixed
+
+- Following a feed whose old address redirects (or says it moved) to a show already on this
+  device returns that show instead of following it a second time.
+- `&eacute;` and the rest of Latin-1's named letters in show notes and titles are decoded.
+
 ## [1.0.2] - 2026-12-05
 
 ### Added

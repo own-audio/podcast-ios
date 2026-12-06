@@ -12,7 +12,9 @@ Every show you follow, as a grid of pictures. With more than one source, the sho
 under the source they come from (**This Device**, or a server's name). A source that doesn't
 answer says **Can't be reached right now**.
 
-- **+** (**Add a Show**) follows a show by its [feed address](getting-started.md#follow-a-show-by-its-feed-address).
+- **+** (**Add a Show**) follows a show by its [feed address](getting-started.md#follow-a-show-by-its-feed-address),
+  or imports every show in another app's OPML file with **Import from Another App** (see
+  [Move your shows from another app](getting-started.md#move-your-shows-from-another-app)).
 - **Sort** (in the toolbar's menu): **Title**, **New Episodes First** or
   **Recently Followed**. The app remembers your choice.
 - Pull down to check for new episodes.

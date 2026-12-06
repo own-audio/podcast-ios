@@ -24,6 +24,8 @@ From the top:
 - The down arrow closes the player; the episode keeps playing.
 - The **×** button (**Stop**) stops the episode and clears it from the mini player.
 - The picture, the episode's title and the show.
+- For a [translated episode](own-audio.md#translated-episodes) (own.audio), **Machine
+  translation · AI voice** and the server's note that it is for personal listening.
 - The current chapter's name, if the episode has chapters. Tap it for the chapter list.
 - The scrubber: drag to move in the episode. Under it, the time played and the time left at
   the current speed.

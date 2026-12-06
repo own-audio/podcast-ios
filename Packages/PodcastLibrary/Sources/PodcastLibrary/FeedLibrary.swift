@@ -78,11 +78,15 @@ public actor FeedLibrary: PodcastSource {
             throw SourceError.network
         }
         guard case .fetched(let document, let validators, let finalURL) = result else { throw SourceError.network }
+        // An old address that redirects (or a feed that says it moved) to a show already here
+        // is that show: an imported list often has both.
+        let address = document.show.newFeedURL ?? finalURL
+        if let existing = records.values.first(where: { $0.show.feedURL == address }) { return existing.show }
         let id = UUID().uuidString
         let followed = now()
         var show = Show(id: id, title: document.show.title, followedAt: followed)
         Self.apply(document.show, to: &show)
-        show.feedURL = document.show.newFeedURL ?? finalURL
+        show.feedURL = address
         show.refreshedAt = followed
         let episodes = document.episodes.filter { $0.enclosure != nil }.map { Episode($0, showId: id, firstSeenAt: followed) }
         let latest = episodes.max { ($0.publishedAt ?? .distantPast) < ($1.publishedAt ?? .distantPast) }

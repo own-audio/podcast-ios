@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="1.0">
+	<head><title>Overcast Podcast Subscriptions</title></head>
+	<body>
+		<outline text="playlists">
+			<outline type="podcast-playlist" title="All Episodes" smart="1" sorting="chronological"/>
+		</outline>
+		<outline text="feeds">
+			<outline type="rss" overcastId="1234" text="Accidental Tech Podcast" title="Accidental Tech Podcast" xmlUrl="https://atp.example.fm/rss" htmlUrl="https://atp.example.fm" subscribed="1" notifications="0">
+				<outline type="podcast-episode" overcastId="99" pubDate="2026-11-30T12:00:00-05:00" title="600: Episode" url="https://atp.example.fm/600" overcastUrl="https://overcast.fm/+abc" enclosureUrl="https://cdn.example.fm/600.mp3" userUpdatedDate="2026-12-01T08:00:00-05:00" played="1"/>
+			</outline>
+			<outline type="rss" overcastId="5678" text="Hard &amp; Fork" title="Hard &amp; Fork" xmlUrl="https://feeds.example.com/hardfork" htmlUrl="https://example.com/hardfork" subscribed="1"/>
+		</outline>
+	</body>
+</opml>

@@ -56,7 +56,26 @@ public enum HTMLText {
         "amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'", "nbsp": " ", "ndash": "–", "mdash": "—",
         "hellip": "…", "lsquo": "‘", "rsquo": "’", "ldquo": "“", "rdquo": "”", "laquo": "«", "raquo": "»",
         "bdquo": "„", "copy": "©", "reg": "®", "trade": "™", "euro": "€", "middot": "·", "bull": "•", "deg": "°",
-    ]
+    ].merging(latinLetters) { a, _ in a }
+
+    /// `&eacute;` and the rest of Latin-1's letters, which hand-made feeds and OPML files use.
+    private static let latinLetters: [String: String] = {
+        let names = ["Agrave", "Aacute", "Acirc", "Atilde", "Auml", "Aring", "AElig", "Ccedil", "Egrave", "Eacute", "Ecirc", "Euml",
+                     "Igrave", "Iacute", "Icirc", "Iuml", "ETH", "Ntilde", "Ograve", "Oacute", "Ocirc", "Otilde", "Ouml", "times",
+                     "Oslash", "Ugrave", "Uacute", "Ucirc", "Uuml", "Yacute", "THORN", "szlig"]
+        var table: [String: String] = [:]
+        for (offset, name) in names.enumerated() {
+            let upper = Unicode.Scalar(UInt32(0xC0 + offset))!
+            table[name] = String(Character(upper))
+            // The lower-case letters sit 0x20 above, under the same name in lower case.
+            if name != "times", name != "szlig" {
+                table[name.lowercased()] = String(Character(Unicode.Scalar(UInt32(0xE0 + offset))!))
+            }
+        }
+        table["divide"] = "÷"
+        table["yuml"] = "ÿ"
+        return table
+    }()
 
     /// Runs of spaces become one, three or more line breaks become two, ends are trimmed.
     private static func collapse(_ text: String) -> String {

@@ -25,6 +25,7 @@ To add one, see [Getting started](getting-started.md#add-a-server).
 | Family, devices, listening time | | Yes, see [own.audio extras](own-audio.md) | | |
 | Catalog for Discover | | Where the server has one | | |
 | Episode summaries and questions | | Where the server offers them | | |
+| Translated episodes | | Where the server offers them | | |
 | Sign in with Apple or Google | | Where the server accepts them | | |
 
 Notes:

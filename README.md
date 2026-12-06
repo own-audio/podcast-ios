@@ -43,6 +43,8 @@ and later.
 - Discover: categories to browse, search, and shows like the ones you follow — from an own.audio
   server's catalog where it has one, else Apple's charts and search; follow by feed address or
   a `feed://` link
+- Move your shows in from another podcast app with its OPML file (from Files or the share
+  sheet), and export yours as OPML for any other app
 - Several servers at once, each reached at the fastest of its addresses; iPad with a sidebar
 - A widget, Siri, AirPlay and the player on the lock screen; CarPlay once Apple grants the
   app its entitlement
@@ -50,8 +52,8 @@ and later.
   questions about it
 - English and Czech
 
-Coming, in the order of the plan: OPML import and export, the Podcast Index, and with own.audio
-shows shared with the family and translated episodes.
+Coming, in the order of the plan: the Podcast Index, and with own.audio shows shared with the
+family and translated episodes.
 
 ## Why you can trust it
 

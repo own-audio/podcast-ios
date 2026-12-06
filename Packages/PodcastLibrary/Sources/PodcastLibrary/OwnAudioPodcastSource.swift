@@ -1,5 +1,6 @@
 import FeedKit
 import Foundation
+import Synchronization
 import OwnAudioKit
 
 /// An own.audio server's podcasts (`/api/v2`): the shows the household follows, their episodes
@@ -11,13 +12,29 @@ public actor OwnAudioPodcastSource: PodcastSource {
     private let store: ListeningStore
     private let now: @Sendable () -> Date
     private var podcasts: [String: Podcast] = [:]
+    /// Set once discovery says the server translates episodes (`learnModules()`).
+    private nonisolated let translates = Mutex(false)
 
-    public nonisolated var capabilities: Capabilities { [.syncsProgress, .serverDownloads, .familySharing] }
+    public nonisolated var capabilities: Capabilities {
+        var out: Capabilities = [.syncsProgress, .serverDownloads, .familySharing]
+        if translates.withLock({ $0 }) { out.insert(.translation) }
+        return out
+    }
 
     public init(client: OwnAudioClient, store: ListeningStore, now: @escaping @Sendable () -> Date = { Date() }) {
         self.client = client
         self.store = store
         self.now = now
+    }
+
+    /// Asks the server what it has switched on; translations appear once it says so. A server
+    /// that can't be asked keeps what was known.
+    @discardableResult
+    public func learnModules() async -> Capabilities {
+        if let discovery = try? await client.discovery() {
+            translates.withLock { $0 = discovery.has(module: "translation") }
+        }
+        return capabilities
     }
 
     // MARK: - Shows and episodes
@@ -109,7 +126,8 @@ public actor OwnAudioPodcastSource: PodcastSource {
 
     public func progress(_ key: EpisodeKey) async throws -> ListeningProgress? {
         let local = await store.progress(key)
-        guard let server = try? await client.progress(.episode, id: key.episodeId) else { return local }
+        let (kind, id) = Self.item(key)
+        guard let server = try? await client.progress(kind, id: id) else { return local }
         let remote = ListeningProgress(positionMs: server.positionMs, played: server.finished, updatedAt: server.updatedAt)
         guard let local, local.updatedAt >= remote.updatedAt else { return remote }
         return local
@@ -140,8 +158,9 @@ public actor OwnAudioPodcastSource: PodcastSource {
     public func saveProgress(_ progress: ListeningProgress, for key: EpisodeKey) async throws -> ListeningProgress {
         let kept = try await store.save(progress, for: key)
         guard kept == progress else { return kept }
+        let (kind, id) = Self.item(key)
         let answer = try await translating {
-            try await client.saveProgress(.episode, id: key.episodeId, positionMs: progress.positionMs, finished: progress.played, at: progress.updatedAt)
+            try await client.saveProgress(kind, id: id, positionMs: progress.positionMs, finished: progress.played, at: progress.updatedAt)
         }
         let held = ListeningProgress(positionMs: answer.progress.positionMs, played: answer.progress.finished, updatedAt: answer.progress.updatedAt)
         if !answer.applied { try await store.save(held, for: key) }
@@ -157,8 +176,15 @@ public actor OwnAudioPodcastSource: PodcastSource {
 
     /// The server's signed stream (its stored copy, or the publisher's file through it).
     public func playback(_ key: EpisodeKey) async throws -> Playback {
-        let info = try await translating { try await client.playbackInfo(kind: "episode", id: key.episodeId, capabilities: PlaybackCapabilities()) }
+        let (kind, id) = Self.item(key)
+        let info = try await translating { try await client.playbackInfo(kind: kind.rawValue, id: id, capabilities: PlaybackCapabilities()) }
         return Playback(url: info.url, isServerFile: true, isTranscode: info.decision == "transcode")
+    }
+
+    /// What the server calls the item behind a key: an episode, or a translation of one.
+    static func item(_ key: EpisodeKey) -> (ItemKind, String) {
+        if let id = key.translationId { return (.translation, id) }
+        return (.episode, key.episodeId)
     }
 
     // MARK: - Mapping

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<opml version="2.0">
+  <head>
+    <title>AntennaPod Subscriptions</title>
+    <dateCreated>06 Dec 26 10:00:00 +0100</dateCreated>
+  </head>
+  <body>
+    <outline text="Podcast Ostrava" title="Podcast Ostrava" type="rss" xmlUrl="https://anchor.example.fm/s/1234/podcast/rss" htmlUrl="https://ostrava.example.cz" />
+    <outline text="Čeština pro cizince" title="Čeština pro cizince" type="rss" xmlUrl="https://example.cz/čeština/feed.xml" />
+  </body>
+</opml>
