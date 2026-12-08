@@ -97,22 +97,22 @@ struct RootView: View {
     private var tabView: some View {
         TabView(selection: $tab) {
             Tab("New Episodes", systemImage: "tray", value: AppTab.inbox) {
-                NavigationStack { InboxView().appDestinations() }
+                AppNavigationStack { InboxView() }
                     .miniPlayerInset { isShowingPlayer = true }
             }
             .accessibilityIdentifier("tab.inbox")
             Tab("Shows", systemImage: "square.grid.2x2", value: AppTab.shows) {
-                NavigationStack { ShowsView().appDestinations() }
+                AppNavigationStack { ShowsView() }
                     .miniPlayerInset { isShowingPlayer = true }
             }
             .accessibilityIdentifier("tab.shows")
             Tab("Downloads", systemImage: "arrow.down.circle", value: AppTab.downloads) {
-                NavigationStack { DownloadsView().appDestinations() }
+                AppNavigationStack { DownloadsView() }
                     .miniPlayerInset { isShowingPlayer = true }
             }
             .accessibilityIdentifier("tab.downloads")
             Tab("Discover", systemImage: "magnifyingglass", value: AppTab.search, role: .search) {
-                NavigationStack { SearchView().appDestinations() }
+                AppNavigationStack { SearchView() }
                     .miniPlayerInset { isShowingPlayer = true }
             }
             .accessibilityIdentifier("tab.search")

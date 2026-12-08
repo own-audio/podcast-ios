@@ -130,6 +130,7 @@ struct ShowView: View {
     @State private var episodes: [SourcedEpisode]?
     @State private var failed = false
     @State private var filter: EpisodeFilter = .all
+    @State private var similar: [ShowSearchResult]?
 
     enum EpisodeFilter: Hashable { case all, unplayed, downloaded }
 
@@ -179,11 +180,12 @@ struct ShowView: View {
                     ProgressView().frame(maxWidth: .infinity)
                 }
             }
-            if let feed = show.show.feedURL {
-                SimilarShowsSection(feedURL: feed)
-            }
+            SimilarShowsSection(similar: similar)
         }
         .listStyle(.plain)
+        .task(id: show.show.feedURL) {
+            if let feed = show.show.feedURL { similar = await model.similarShows(to: feed) }
+        }
         .refreshable {
             await model.refresh(show)
             await load()

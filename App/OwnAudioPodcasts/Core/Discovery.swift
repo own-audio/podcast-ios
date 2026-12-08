@@ -63,14 +63,16 @@ extension AppModel {
             for await answer in group { collected.append(answer) }
             lists = collected.sorted { $0.0 < $1.0 }.map { ($0.1, $0.2) }
         }
-        let followed = Set(shows.compactMap { $0.show.feedURL?.absoluteString.lowercased() })
-        var seen = followed
+        var seen = followedKeys
         var out: [Suggestion] = []
         var round = 0
         while out.count < 20, lists.contains(where: { round < $0.1.count }) {
             for (because, list) in lists where round < list.count {
                 let show = list[round]
-                if seen.insert(show.feedURL.absoluteString.lowercased()).inserted {
+                // A show the catalogue knows under several feed addresses came up twice.
+                let keys = Self.sameShowKeys(show.feedURL, title: show.title, author: show.author)
+                if seen.isDisjoint(with: keys) {
+                    seen.formUnion(keys)
                     out.append(Suggestion(show: show, because: because))
                 }
             }
@@ -82,7 +84,24 @@ extension AppModel {
     /// Shows like `feedURL`, from the catalogue; nil without one that knows.
     func similarShows(to feedURL: URL) async -> [ShowSearchResult]? {
         guard catalogueSuggests, !isOffline, let found = try? await showCatalogue.similar(to: feedURL) else { return nil }
-        let followed = Set(shows.compactMap { $0.show.feedURL?.absoluteString.lowercased() })
-        return found.filter { !followed.contains($0.feedURL.absoluteString.lowercased()) && $0.feedURL != feedURL }
+        var seen = followedKeys.union([feedURL.absoluteString.lowercased()])
+        return found.filter { show in
+            let keys = Self.sameShowKeys(show.feedURL, title: show.title, author: show.author)
+            guard seen.isDisjoint(with: keys) else { return false }
+            seen.formUnion(keys)
+            return true
+        }
+    }
+
+    /// What tells one show from another across feed addresses: the address, and the title with
+    /// the author. Catalogues list a show once per feed it ever had.
+    static func sameShowKeys(_ feedURL: URL?, title: String, author: String?) -> Set<String> {
+        var keys: Set<String> = ["t:" + title.lowercased().trimmingCharacters(in: .whitespaces) + "|" + (author ?? "").lowercased()]
+        if let feedURL { keys.insert(feedURL.absoluteString.lowercased()) }
+        return keys
+    }
+
+    private var followedKeys: Set<String> {
+        shows.reduce(into: Set<String>()) { $0.formUnion(Self.sameShowKeys($1.show.feedURL, title: $1.show.title, author: $1.show.author)) }
     }
 }

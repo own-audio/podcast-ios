@@ -118,7 +118,8 @@ struct SearchView: View {
     }
 }
 
-/// A show found by searching: about it, and the button that follows it.
+/// A show found by searching or browsing: about it, the button that follows it, and its latest
+/// episodes read straight from its feed, so the listener sees what they would follow first.
 struct SearchResultView: View {
     @Environment(AppModel.self) private var model
     let result: ShowSearchResult
@@ -126,6 +127,23 @@ struct SearchResultView: View {
     @State private var isWorking = false
     @State private var followed: SourcedShow?
     @State private var error: String?
+    @State private var preview: FeedDocument?
+    @State private var previewFailed = false
+    @State private var expanded: Set<String> = []
+    @State private var similar: [ShowSearchResult]?
+
+    /// The catalogue gives its own lowercase key ("sports"); Apple gives a name ("Sports").
+    private var genre: String? {
+        guard let genre = result.genre, !genre.isEmpty else { return nil }
+        return genre == genre.lowercased() ? CategoryStyle.name(genre) : genre
+    }
+
+    /// As the show means to be heard: a serial from its first episode, any other newest first.
+    private var previewEpisodes: [FeedEpisode] {
+        guard let preview else { return [] }
+        let dated = preview.episodes.sorted { ($0.publishedAt ?? .distantPast) > ($1.publishedAt ?? .distantPast) }
+        return Array((preview.show.isSerial ? dated.reversed() : dated).prefix(30))
+    }
 
     var body: some View {
         List {
@@ -135,8 +153,12 @@ struct SearchResultView: View {
                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                         Text(result.title).font(.title3.bold())
                         if let author = result.author { Text(author).font(.subheadline).foregroundStyle(Theme.Colors.muted) }
-                        if let genre = result.genre { Text(genre).font(.caption).foregroundStyle(Theme.Colors.muted) }
+                        if let genre { Text(genre).font(.caption).foregroundStyle(Theme.Colors.muted) }
                     }
+                }
+                if let about = preview?.show.description, !about.isEmpty {
+                    Text(linkedText(Mojibake.repair(about))).font(.footnote).foregroundStyle(Theme.Colors.muted).lineLimit(6)
+                        .accessibilityIdentifier("search.about")
                 }
             }
             .listRowSeparator(.hidden)
@@ -166,12 +188,62 @@ struct SearchResultView: View {
                 }
                 if let error { Text(error).foregroundStyle(Theme.Colors.error) }
             }
-            SimilarShowsSection(feedURL: result.feedURL)
+            Section {
+                if preview != nil {
+                    ForEach(previewEpisodes) { episode in previewRow(episode) }
+                } else if previewFailed {
+                    Text("The episodes can't be loaded right now.").foregroundStyle(Theme.Colors.muted)
+                } else {
+                    ProgressView().frame(maxWidth: .infinity)
+                }
+            } header: {
+                Text("Episodes")
+            }
+            SimilarShowsSection(similar: similar)
         }
+        .task(id: result.feedURL) { await loadPreview() }
+        .task(id: result.feedURL) { similar = await model.similarShows(to: result.feedURL) }
         .navigationTitle(result.title)
             // The source on the switch, when it takes new shows.
             .onAppear { if let active = model.activeSource, model.followTargets.contains(active) { target = active } }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// One episode before the show is followed: its title, date and length; a tap opens its notes.
+    private func previewRow(_ episode: FeedEpisode) -> some View {
+        let isOpen = expanded.contains(episode.id)
+        var line: [String] = []
+        if let date = episode.publishedAt { line.append(date.formatted(ProgressText.dateStyle(date))) }
+        if let ms = episode.durationMs, ms > 0 { line.append(ProgressText.length(ms)) }
+        return Button {
+            if isOpen { expanded.remove(episode.id) } else { expanded.insert(episode.id) }
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Mojibake.repair(episode.title)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.Colors.foreground).lineLimit(isOpen ? nil : 2)
+                if !line.isEmpty { Text(line.joined(separator: " · ")).font(.caption).foregroundStyle(Theme.Colors.muted) }
+                if let notes = episode.description, !notes.isEmpty {
+                    Text(Mojibake.repair(notes)).font(.footnote).foregroundStyle(Theme.Colors.muted).lineLimit(isOpen ? nil : 2)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("search.preview.episode")
+    }
+
+    private func loadPreview() async {
+        guard preview == nil else { return }
+        guard !model.isOffline else { previewFailed = true; return }
+        previewFailed = false
+        do {
+            if case let .fetched(document, _, _) = try await FeedFetcher(session: AppModel.session).fetch(result.feedURL) {
+                preview = document
+            }
+        } catch is CancellationError {
+        } catch {
+            previewFailed = true
+        }
     }
 
     private var existing: SourcedShow? {

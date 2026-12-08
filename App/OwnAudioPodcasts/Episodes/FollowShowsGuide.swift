@@ -75,9 +75,8 @@ struct FollowShowsGuide: View {
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .search:
-                NavigationStack {
+                AppNavigationStack {
                     SearchView()
-                        .appDestinations()
                         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { self.sheet = nil } } }
                 }
             case .feed: AddFeedView()

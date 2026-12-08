@@ -39,6 +39,17 @@ All notable changes to own.audio Podcasts. The format follows
 
 ### Fixed
 
+- Discover: tapping a category opened every category at once, and Back walked through all of
+  them before reaching Discover. The tiles share one list row, and a row with several
+  `NavigationLink`s fires them all; the tiles, More Like Your Shows and Similar Shows now push
+  only themselves onto the tab's own navigation path (`AppNavigationStack`, `PushLink`).
+- Similar Shows never appeared under a show: their `.task` sat on a section that was still
+  empty, which in a List never runs. The page loads them now.
+- A show found in Discover shows its description and latest episodes, read from its feed,
+  before you follow it; tap an episode for its notes. The catalogue's category reads as a name
+  ("Sports"), not its key.
+- More Like Your Shows and Similar Shows list a show the catalogue knows under several feed
+  addresses once, and leave out a followed show under its other address.
 - Following a feed whose old address redirects (or says it moved) to a show already on this
   device returns that show instead of following it a second time.
 - `&eacute;` and the rest of Latin-1's named letters in show notes and titles are decoded.

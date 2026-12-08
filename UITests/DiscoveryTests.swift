@@ -36,6 +36,7 @@ final class DiscoveryTests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 20), "the genre's chart")
         row.tap()
         XCTAssertTrue(app.buttons["search.follow"].waitForExistence(timeout: 10) || app.buttons["search.open"].exists, "a show to follow")
+        XCTAssertTrue(app.buttons["search.preview.episode"].waitForExistence(timeout: 30), "its episodes before following it")
     }
 
     /// An own.audio server with the catalogue: counted categories, a category's shows, search
@@ -59,9 +60,20 @@ final class DiscoveryTests: XCTestCase {
         XCTAssertTrue(suggestion.label.contains("Because you follow"), suggestion.label)
 
         society.tap()
+        // The tiles share one list row; a tap there once pushed every category, and Back walked
+        // through all of them.
+        XCTAssertTrue(app.navigationBars["Society"].waitForExistence(timeout: 10), "the category tapped, and only it")
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'search.result.'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 30), "the category's shows")
+        row.tap()
+        XCTAssertTrue(app.buttons["search.preview.episode"].waitForExistence(timeout: 30), "the show's episodes before following it")
+        let similar = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'similar.'")).firstMatch
+        for _ in 0..<8 where !similar.exists { app.swipeUp(); _ = similar.waitForExistence(timeout: 3) }
+        XCTAssertTrue(similar.exists, "shows like the one found")
         app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.navigationBars["Society"].waitForExistence(timeout: 10), "Back returns to the category")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["discover.addByAddress"].waitForExistence(timeout: 10), "and then to Discover")
 
         // On iOS 26 the search tab's field shows once the tab is tapped, sometimes twice.
         let field = app.searchFields.firstMatch

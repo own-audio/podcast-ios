@@ -124,10 +124,7 @@ struct DiscoverHome: View {
                 if let categories {
                     LazyVGrid(columns: columns, spacing: Theme.Spacing.md) {
                         ForEach(categories) { category in
-                            NavigationLink(value: category) { CategoryTile(category: category) }
-                                .buttonStyle(.plain)
-                                // The tile is the link; a list chevron beside each would eat the width.
-                                .navigationLinkIndicatorVisibility(.hidden)
+                            PushLink(value: category) { CategoryTile(category: category) }
                                 .accessibilityIdentifier("discover.category.\(category.key)")
                         }
                     }
@@ -194,7 +191,7 @@ struct SuggestionCard: View {
     let suggestion: Suggestion
 
     var body: some View {
-        NavigationLink(value: suggestion.show) {
+        PushLink(value: suggestion.show) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 ArtworkView(url: suggestion.show.imageURL, size: 140, radius: Theme.Radius.cover)
                 Text(suggestion.show.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.Colors.foreground).lineLimit(2)
@@ -202,7 +199,6 @@ struct SuggestionCard: View {
             }
             .frame(width: 140, alignment: .topLeading)
         }
-        .buttonStyle(.plain)
         .accessibilityIdentifier("suggestion.\(suggestion.show.title)")
     }
 }
@@ -270,11 +266,11 @@ struct ShowResultRow: View {
 }
 
 /// "Similar Shows" under a show: from the catalogue, without the ones already followed. Shown
-/// only where the catalogue knows which shows are alike.
+/// only where the catalogue knows which shows are alike. The page loads them
+/// (`AppModel.similarShows`) with `.task` on the List: a `.task` on this section, still empty in
+/// a List, never ran, and Similar Shows never appeared.
 struct SimilarShowsSection: View {
-    @Environment(AppModel.self) private var model
-    let feedURL: URL
-    @State private var similar: [ShowSearchResult]?
+    let similar: [ShowSearchResult]?
 
     var body: some View {
         Group {
@@ -283,14 +279,13 @@ struct SimilarShowsSection: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(alignment: .top, spacing: Theme.Spacing.md) {
                             ForEach(similar) { show in
-                                NavigationLink(value: show) {
+                                PushLink(value: show) {
                                     VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                                         ArtworkView(url: show.imageURL, size: 112, radius: Theme.Radius.cover)
                                         Text(show.title).font(.caption.weight(.semibold)).foregroundStyle(Theme.Colors.foreground).lineLimit(2)
                                     }
                                     .frame(width: 112, alignment: .topLeading)
                                 }
-                                .buttonStyle(.plain)
                                 .accessibilityIdentifier("similar.\(show.title)")
                             }
                         }
@@ -304,6 +299,5 @@ struct SimilarShowsSection: View {
                 .accessibilityIdentifier("show.similar")
             }
         }
-        .task(id: feedURL) { if model.catalogueSuggests { similar = await model.similarShows(to: feedURL) } }
     }
 }

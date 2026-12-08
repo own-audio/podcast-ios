@@ -240,7 +240,7 @@ enum ProgressText {
         return parts.joined(separator: " · ")
     }
 
-    private static func dateStyle(_ date: Date) -> Date.FormatStyle {
+    static func dateStyle(_ date: Date) -> Date.FormatStyle {
         Calendar.current.isDate(date, equalTo: Date(), toGranularity: .year)
             ? .dateTime.day().month(.abbreviated)
             : .dateTime.day().month(.abbreviated).year()
