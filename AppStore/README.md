@@ -23,4 +23,13 @@ Limits: name and subtitle 30 characters, keywords 100, promotional text 170, des
 
 Left out of the description until they ship or have been tried: OPML, translations,
 transcripts, and CarPlay (the entitlement is not granted for this app yet). Summaries are left
-out too: they appear only on a server that offers them.
+out too: they appear only on a server that offers them. Also waiting to be tried on a device
+(2026-12-09): following and sharing on own.audio, saving episodes on the server, voice models,
+Podcast Index search with your own key, "What's new" in Siri, the iPad split view.
+
+Podcast Index search doesn't change "Data Not Collected": the listener's own key sends their
+search words straight to the Podcast Index, never to us.
+
+**Review risk:** translations and summaries are paid from the family's credit, which is
+bought outside the app (guideline 3.1.1). Nothing is sold or linked in the app, and the review
+account's server has no translation module, so `review_notes.txt` stays as it is.

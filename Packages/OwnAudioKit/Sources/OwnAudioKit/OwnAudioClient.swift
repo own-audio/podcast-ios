@@ -170,7 +170,7 @@ public struct OwnAudioClient: Sendable {
             else if lowered.contains("password") { "weak_password" }
             else if lowered.contains("registration") || lowered.contains("invit") { "registration_closed" }
             else { "bad_request" }
-        throw OwnAudioError.problem(Problem(status: http.statusCode, code: code, detail: message, mfaToken: nil, mfaMethods: nil))
+        throw OwnAudioError.problem(Problem(status: http.statusCode, code: code, detail: message, mfaToken: nil, mfaMethods: nil, dailyCapMicro: nil))
     }
 
     /// Signs in with an email and password. Throws `.twoFactorRequired` when the account asks

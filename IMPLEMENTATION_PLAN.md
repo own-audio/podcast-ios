@@ -287,7 +287,7 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   *Done 2026-10-18: one Up Next across every source (`UpNext`, on the phone) rather than the
   sources' own queues; New Episodes play on unless turned off in Settings; a show can add its
   new episodes to Up Next. UI test on a local fixture feed of 12-second episodes.*
-- [ ] **P9: Discovery and OPML.** iTunes Search (shows, by name; the feed URL from the lookup),
+- [x] **P9: Discovery and OPML.** iTunes Search (shows, by name; the feed URL from the lookup),
   the Podcast Index with the listener's own key, the server's search where there is one,
   trending/categories only where a source offers them. OPML import (Files app, share sheet)
   and export; subscribing to a feed URL typed or pasted; `podcast://`, `feed://` and
@@ -299,8 +299,9 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   or the first-run screen into a preview (shows already followed marked, Follow On where there
   is a choice), followed four at a time from the phone and two at a time on a server, with a
   result per show; export of each source's shows as OPML 2.0 from Settings. Parser and writer
-  in FeedKit (`OPML.swift`), the import logic in PodcastLibrary (`OPMLImport.swift`). Still to
-  do: the Podcast Index with the listener's own key.*
+  in FeedKit (`OPML.swift`), the import logic in PodcastLibrary (`OPMLImport.swift`). The
+  Podcast Index with the listener's own key done 2026-12-09 (Settings → Search; merged after
+  Apple's results, never with an own.audio catalogue).*
 - [ ] **P10: own.audio extras.** The family (shows shared with the household, members,
   invites — copied from the books app), server-side storing of episodes, and **translation**:
   on hosted servers with the module, quote an episode in a language, start, follow the job,
@@ -309,6 +310,11 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   (members, storage, credit, invites, joining) and Devices, on an own.audio server's page, and
   live updates over `/events`. Still to do here: sharing a show with the family, server-side
   storing, the server's auto-download setting (from P7), translation.*
+  *2026-12-09: following on own.audio from Add a Show, Discover and OPML import with **Share
+  with the family** (`POST /podcasts` with `visibility`), the switch in Show Settings
+  (`PUT /podcasts/{id}/visibility`, owner only, 404 otherwise), unfollowing. Server-side
+  storing in Show Settings: the server's own auto-download (`auto_store`) and the back
+  catalogue (`POST /podcasts/{id}/store`, preview first, all or the newest 10).*
   *Translation planned in detail 2026-11-22 as P10a–P10d below: the same steps and words as
   the web console and the Mac app. The shared spec for every own.audio client is kept with the
   hosted service; what this app needs is here. Wording comes from the web console's catalog
@@ -332,8 +338,8 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
     *Mostly built 2026-12-06: the episode's list, playing as its own item
     (`EpisodeKey.translation`, `playback-info` kind `translation`, position under
     `/me/progress/translation/{id}`), the notice in the list and the player, the widget link.
-    Still open: marking translated episodes in a show's list (`/translation/feeds/{id}`), the
-    UI test on canary.*
+    Still open: the UI test on canary.* *Translated episodes marked in a show's list with their
+    languages (one `/translation/feeds/{id}` per show) on 2026-12-09.*
   - [ ] **P10b: Order a translation** (M). **Translate** on an episode with a transcript opens a
     sheet: language (only languages with a voice; "No voice for this language yet."), the voice
     model cards when `GET /narration/voice-tiers` has two or more tiers (Preview badge, "About
@@ -351,15 +357,22 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
     *Mostly built 2026-12-06: language (voiced only), voice, exact quote with its notice and
     the price note, a confirmation with the price, refusals by `code`, "already made" told
     apart, polling every 8 s while shown. Still open: the voice-model cards and samples (the
-    default tier is used), the daily cap's figure, `/events`.*
-  - [ ] **P10c: Unfollowing a show with translations** (S). Before Unfollow, `GET
+    default tier is used), the daily cap's figure, `/events`.* *2026-12-09: the voice-model
+    cards with samples, the tier in the quote and order, the withdrawn-model path, the daily
+    cap's figure, `translation` events (the poll stays as the fallback). Still open: the live
+    quote per tier in tests, a look on a device.*
+  - [x] **P10c: Unfollowing a show with translations** (S). Before Unfollow, `GET
     /translation/feeds/{id}/count`: when it is above 0, the confirmation says the translations
     go too. *Tests:* the dialog text with 0 and 3.
-  - [ ] **P10d: Store texts and the guide** (S). `guide/episode.md` and `guide/own-audio.md`:
+    *Done 2026-12-09, with unfollowing on own.audio itself (`DELETE /podcasts/{id}`; owner, or a
+    family admin for a shared show, else "not allowed"). The dialog uses the TV app's sentence.*
+  - [x] **P10d: Store texts and the guide** (S). `guide/episode.md` and `guide/own-audio.md`:
     translations, only what ships. `AppStore/README.md`: translations may enter the
     description once tried; `review_notes.txt` unchanged (the review account's server has no
     translation module). **Review risk:** ordering a paid service with credit bought outside
-    the app; nothing is sold or linked in the app.
+    the app; nothing is sold or linked in the app. *Done 2026-12-09: the guide's translation
+    section covers what shipped; `AppStore/README.md` lists what waits to be tried and notes
+    the review risk.*
 - [ ] **P11: Platform.** CarPlay (New Episodes, Queue, Shows, Now Playing with chapters), the
   widget (new episodes / up next), Siri ("Play *show* in own.podcast",
   "What's new in own.podcast"), iPad split view — each copied from the books app and adapted.
@@ -368,6 +381,9 @@ tests, a build of the app, `CHANGELOG.md`, then one commit and push.
   Siri ("Continue listening", "Play ‹show›"). The Live Activity that came with it was removed
   on 2026-10-24: the lock screen's own Now Playing controls are the one player there. Still to do: "What's new" in Siri,
   iPad split view, the CarPlay entitlement for this app, trying it all on a device.*
+  *2026-12-09: "What's new" in Siri (the three newest in New Episodes, read out, nothing
+  played) and the iPad split view (Shows as a column, the chosen show beside it, at regular
+  width; UI test). Still to do: the CarPlay entitlement, trying it all on a device.*
 - [ ] **P12: Polish, accessibility, tests, release.** Dynamic Type, VoiceOver labels, Reduce
   Motion, both colour schemes, the Czech re-read, performance with 300 shows and 20 000
   episodes, app size measured, screenshots from the UI test pipeline, App Store texts in

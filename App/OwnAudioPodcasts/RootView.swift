@@ -6,6 +6,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var isShowingPlayer = false
     @State private var tab: AppTab = .inbox
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .app
@@ -102,8 +103,15 @@ struct RootView: View {
             }
             .accessibilityIdentifier("tab.inbox")
             Tab("Shows", systemImage: "square.grid.2x2", value: AppTab.shows) {
-                AppNavigationStack { ShowsView() }
-                    .miniPlayerInset { isShowingPlayer = true }
+                Group {
+                    // A wide iPad has room for the shows and the one chosen, side by side.
+                    if UIDevice.current.userInterfaceIdiom == .pad, sizeClass == .regular {
+                        ShowsSplitView()
+                    } else {
+                        AppNavigationStack { ShowsView() }
+                    }
+                }
+                .miniPlayerInset { isShowingPlayer = true }
             }
             .accessibilityIdentifier("tab.shows")
             Tab("Downloads", systemImage: "arrow.down.circle", value: AppTab.downloads) {
@@ -146,6 +154,33 @@ extension View {
     fileprivate func miniPlayerInset(onTap: @escaping () -> Void) -> some View {
         safeAreaInset(edge: .bottom, spacing: 0) {
             MiniPlayerBar(onTap: onTap)
+        }
+    }
+}
+
+/// The Shows tab on a wide iPad: the shows in a column, the chosen one's page beside it.
+struct ShowsSplitView: View {
+    @Environment(AppModel.self) private var model
+    @State private var selected: SourcedShow?
+
+    var body: some View {
+        NavigationSplitView {
+            ShowsView(selection: $selected)
+                .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: 400)
+        } detail: {
+            AppNavigationStack {
+                if let selected {
+                    ShowView(show: selected)
+                } else {
+                    ContentUnavailableView("Choose a Show", systemImage: "square.grid.2x2", description: Text("Its episodes appear here."))
+                }
+            }
+            // A new show starts its own stack, not on top of the last one's episodes.
+            .id(selected?.id)
+        }
+        // An unfollowed show leaves the column, and its page with it.
+        .onChange(of: model.shows.map(\.id)) { _, ids in
+            if let id = selected?.id, !ids.contains(id) { selected = nil }
         }
     }
 }

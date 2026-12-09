@@ -46,7 +46,7 @@ extension AppModel {
     func followedFeeds(in ref: SourceRef) -> [URL] { ownShows(ref).compactMap(\.feedURL) }
 
     /// Follows the feeds on `ref`, a few at a time, and reads the lists once at the end.
-    func importShows(_ feeds: [OPMLFeed], into ref: SourceRef, progress: @escaping @MainActor @Sendable (Int) -> Void) async -> [OPMLImport.Result] {
+    func importShows(_ feeds: [OPMLFeed], into ref: SourceRef, shared: Bool = false, progress: @escaping @MainActor @Sendable (Int) -> Void) async -> [OPMLImport.Result] {
         // A server fetches each feed itself: fewer at once there than from the phone.
         let results = await OPMLImport.run(
             feeds,
@@ -54,7 +54,7 @@ extension AppModel {
             concurrency: ref == .phone ? 4 : 2,
             follow: { [weak self] url in
                 guard let self else { throw CancellationError() }
-                return try await self.follow(url, into: ref, reload: false).show
+                return try await self.follow(url, into: ref, shared: shared, reload: false).show
             },
             progress: { count in await progress(count) }
         )

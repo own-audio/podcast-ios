@@ -19,6 +19,9 @@ server of ours that the app reports to. We, the makers of the app, receive no da
   your country (the country and the category, nothing about you); when you search, the words you
   search for; when it shows a show from the charts, that show's id. On an own.audio server with
   a catalogue of its own, Discover asks that server instead.
+- **To the Podcast Index** (podcastindex.org), only if you add your own API key in Settings:
+  the words you search for in Discover, signed with your key. Without a key nothing is sent
+  there. The key stays in your iPhone's Keychain.
 - **To the servers you add**, and only to them: your sign-in, the shows you follow, the episodes
   you play, where you are in each, and what you have played. What a server does with them is up
   to whoever runs it — you, a friend, or a hosting service with its own policy (for own.audio's

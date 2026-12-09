@@ -124,6 +124,7 @@ struct SearchResultView: View {
     @Environment(AppModel.self) private var model
     let result: ShowSearchResult
     @State private var target: SourceRef = .phone
+    @State private var shared = false
     @State private var isWorking = false
     @State private var followed: SourcedShow?
     @State private var error: String?
@@ -167,6 +168,9 @@ struct SearchResultView: View {
                     Picker("Follow On", selection: $target) {
                         ForEach(model.followTargets, id: \.self) { ref in Text(model.sourceName(ref)).tag(ref) }
                     }
+                }
+                if followed == nil, existing == nil {
+                    ShareWithFamilyToggle(target: target, shared: $shared)
                 }
                 if let followed {
                     NavigationLink(value: followed) { Label("Following — Open the Show", systemImage: "checkmark.circle.fill") }
@@ -254,7 +258,7 @@ struct SearchResultView: View {
         isWorking = true
         defer { isWorking = false }
         do {
-            followed = try await model.follow(result.feedURL, into: target)
+            followed = try await model.follow(result.feedURL, into: target, shared: shared)
         } catch {
             self.error = AppModel.message(for: error)
         }

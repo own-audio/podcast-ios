@@ -137,19 +137,59 @@ public struct NarrationVoice: Decodable, Sendable, Equatable, Hashable, Identifi
     public let gender: String
     /// About what an hour of finished audio costs, in cents.
     public let pricePerHourCents: Int64?
+    /// The voice model it belongs to (`chirp3_hd`, …); absent on servers with only one.
+    public let tier: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, language, gender
+        case id, language, gender, tier
         case displayName
         case pricePerHourCents
     }
 
-    public init(id: String, displayName: String, language: String, gender: String, pricePerHourCents: Int64? = nil) {
+    public init(id: String, displayName: String, language: String, gender: String, pricePerHourCents: Int64? = nil, tier: String? = nil) {
         self.id = id
+        self.tier = tier
         self.displayName = displayName
         self.language = language
         self.gender = gender
         self.pricePerHourCents = pricePerHourCents
+    }
+}
+
+/// A voice model the server reads with: Chirp 3: HD by default, and Gemini's Preview models
+/// where the operator turned them on.
+public struct VoiceTier: Decodable, Sendable, Equatable, Identifiable {
+    public let id: String
+    public let label: String
+    /// A Preview model: Google may change it or withdraw it.
+    public let preview: Bool
+    /// What a quote without `voice_tier` uses.
+    public let isDefault: Bool
+    public let languages: [Language]
+
+    public struct Language: Decodable, Sendable, Equatable {
+        public let language: String
+        /// About what an hour of finished audio costs the family, in cents.
+        public let pricePerHourCents: Int64
+        /// The same passage read by every model, on the website; absent for some languages.
+        public let sampleUrl: URL?
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id, label, preview, languages
+        case isDefault = "default"
+    }
+
+    public init(id: String, label: String, preview: Bool, isDefault: Bool, languages: [Language]) {
+        self.id = id
+        self.label = label
+        self.preview = preview
+        self.isDefault = isDefault
+        self.languages = languages
+    }
+
+    public func language(_ code: String) -> Language? {
+        languages.first { $0.language == code }
     }
 }
 
@@ -164,6 +204,12 @@ public enum PaidWorkRefusal: Equatable, Sendable {
     case unavailable
     /// Another 400/422, with the server's own sentence (no transcript, the same language twice).
     case badRequest(String?)
+
+    /// The family's daily limit for paid work, in micro-units, when the refusal says it.
+    public static func dailyCapMicro(of error: Error) -> Int64? {
+        guard case .problem(let p)? = error as? OwnAudioError, p.code == "daily_cap_reached" else { return nil }
+        return p.dailyCapMicro
+    }
 
     public init?(_ error: Error) {
         guard case .problem(let p)? = error as? OwnAudioError else {
@@ -197,6 +243,8 @@ extension OwnAudioClient {
     private struct TranslationBody: Encodable {
         let targetLanguage: String
         let voiceProfileId: String
+        /// Left out for the default model, so older servers see what they always did.
+        let voiceTier: String?
     }
 
     /// Whether the server translates episodes (`/.well-known/own-audio` → `modules.translation`).
@@ -214,15 +262,28 @@ extension OwnAudioClient {
         try await call("GET", "translation/episodes/\(episodeId)", body: Optional<Empty>.none)
     }
 
+    /// Every translation of a show's episodes the family has, newest first, failed ones
+    /// included: a show's list marks its translated episodes from one request.
+    public func translations(feedId: String) async throws -> [EpisodeTranslation] {
+        try await call("GET", "translation/feeds/\(feedId)", body: Optional<Empty>.none)
+    }
+
+    /// How many translations unfollowing the show would delete with it.
+    public func translationCount(feedId: String) async throws -> Int {
+        struct Count: Decodable { let count: Int }
+        let answer: Count = try await call("GET", "translation/feeds/\(feedId)/count", body: Optional<Empty>.none)
+        return answer.count
+    }
+
     /// What translating the episode into `language` with `voice` would cost. Free.
-    public func quoteTranslation(episodeId: String, language: String, voice: String) async throws -> TranslationQuote {
-        try await call("POST", "translation/episodes/\(episodeId)/quote", body: TranslationBody(targetLanguage: language, voiceProfileId: voice))
+    public func quoteTranslation(episodeId: String, language: String, voice: String, tier: String? = nil) async throws -> TranslationQuote {
+        try await call("POST", "translation/episodes/\(episodeId)/quote", body: TranslationBody(targetLanguage: language, voiceProfileId: voice, voiceTier: tier))
     }
 
     /// Orders the translation, paid from the family's credit (the quote is held until it is
     /// made). Answers the one already made when the same language and voice were ordered before.
-    public func translate(episodeId: String, language: String, voice: String) async throws -> EpisodeTranslation {
-        try await call("POST", "translation/episodes/\(episodeId)", body: TranslationBody(targetLanguage: language, voiceProfileId: voice))
+    public func translate(episodeId: String, language: String, voice: String, tier: String? = nil) async throws -> EpisodeTranslation {
+        try await call("POST", "translation/episodes/\(episodeId)", body: TranslationBody(targetLanguage: language, voiceProfileId: voice, voiceTier: tier))
     }
 
     /// The languages a translation can be read in.
@@ -230,8 +291,13 @@ extension OwnAudioClient {
         try await call("GET", "narration/languages", body: Optional<Empty>.none)
     }
 
-    /// The default voice model's voices, every language.
-    public func narrationVoices() async throws -> [NarrationVoice] {
-        try await call("GET", "narration/voices", body: Optional<Empty>.none)
+    /// The default voice model's voices, every language; with `tier` "all", every model's.
+    public func narrationVoices(tier: String? = nil) async throws -> [NarrationVoice] {
+        try await call("GET", "narration/voices", query: ["tier": tier], body: Optional<Empty>.none)
+    }
+
+    /// The voice models this server reads with, each with its price per language.
+    public func voiceTiers() async throws -> [VoiceTier] {
+        try await call("GET", "narration/voice-tiers", body: Optional<Empty>.none)
     }
 }

@@ -26,7 +26,8 @@ new shows; once you type, it searches.
 - **With no own.audio server**, or one without a catalog: Browse shows Apple's top shows in
   each category, and search uses Apple's podcast search. The header says
   **Apple's top shows in each category, and Apple's search.** Only your search words are sent
-  to Apple.
+  to Apple. If you added your own [Podcast Index](settings.md#search) key, search asks that open
+  directory too, and the shows Apple doesn't know come after Apple's.
 - **With an own.audio server that has a podcast catalog**: Browse, search, More Like Your
   Shows and Similar Shows all come from that server, and nothing you search for leaves it. The
   header names the server. If you have several own.audio servers, the first that answers with a

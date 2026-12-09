@@ -5,8 +5,9 @@ import OwnAudioKit
 
 /// An own.audio server's podcasts (`/api/v2`): the shows the household follows, their episodes
 /// as the server keeps them, positions that follow the listener, and streams the server signs.
-/// Following and refreshing are not in v2 yet, so they are hidden; New Episodes is built from
-/// each show's newest page, by the same first-sighting rules as the other sources.
+/// Shows are followed and unfollowed on the server, private or shared with the family; New
+/// Episodes is built from each show's newest page, by the same first-sighting rules as the
+/// other sources.
 public actor OwnAudioPodcastSource: PodcastSource {
     public nonisolated let client: OwnAudioClient
     private let store: ListeningStore
@@ -16,7 +17,7 @@ public actor OwnAudioPodcastSource: PodcastSource {
     private nonisolated let translates = Mutex(false)
 
     public nonisolated var capabilities: Capabilities {
-        var out: Capabilities = [.syncsProgress, .serverDownloads, .familySharing]
+        var out: Capabilities = [.addByURL, .syncsProgress, .serverDownloads, .familySharing]
         if translates.withLock({ $0 }) { out.insert(.translation) }
         return out
     }
@@ -72,8 +73,56 @@ public actor OwnAudioPodcastSource: PodcastSource {
         return (await store.observe([episode(found)], showId: key.showId)).first!
     }
 
-    public func follow(feedURL: URL) async throws -> Show { throw SourceError.unsupported }
-    public func unfollow(showId: String) async throws { throw SourceError.unsupported }
+    /// Private: what the web app follows with unless asked to share.
+    public func follow(feedURL: URL) async throws -> Show {
+        try await follow(feedURL: feedURL, shared: false)
+    }
+
+    /// `shared`: everyone in the family sees the show and its episodes.
+    public func follow(feedURL: URL, shared: Bool) async throws -> Show {
+        let podcast = try await translating {
+            try await client.follow(feedUrl: feedURL.absoluteString, visibility: shared ? "family" : "private")
+        }
+        podcasts[podcast.id] = podcast
+        return await show(podcast)
+    }
+
+    public func unfollow(showId: String) async throws {
+        try await translating { try await client.unfollow(podcastId: showId) }
+        podcasts[showId] = nil
+    }
+
+    /// Whether the family sees the show; nil when it is not known yet.
+    public func isShared(showId: String) -> Bool? {
+        podcasts[showId]?.visibility.map { $0 == "family" }
+    }
+
+    public func setShared(_ shared: Bool, showId: String) async throws {
+        do {
+            try await translating { try await client.setVisibility(podcastId: showId, visibility: shared ? "family" : "private") }
+        } catch SourceError.notFound {
+            // The show is in the library, so a 404 here means it is someone else's.
+            throw SourceError.notAllowed
+        }
+        if let podcast = try? await translating({ try await client.podcast(id: showId) }) { podcasts[showId] = podcast }
+    }
+
+    /// Whether the server stores the show's new episodes by itself; nil where it can't (an older
+    /// server, an uploaded show) or while unknown.
+    public func storesNewEpisodes(showId: String) -> Bool? {
+        guard let podcast = podcasts[showId], podcast.source == nil || podcast.source == "rss" else { return nil }
+        return podcast.autoStore
+    }
+
+    public func setStoresNewEpisodes(_ on: Bool, showId: String) async throws {
+        podcasts[showId] = try await translating { try await client.setAutoStore(podcastId: showId, on: on) }
+    }
+
+    /// How many earlier episodes are not on the server yet, and roughly their size; or, with
+    /// `preview` false, stores them.
+    public func storeEpisodes(showId: String, latest: Int? = nil, preview: Bool) async throws -> StoreAnswer {
+        try await translating { try await client.storeEpisodes(podcastId: showId, latest: latest, preview: preview) }
+    }
 
     public func updateSettings(_ settings: ShowSettings, showId: String) async throws {
         try await store.setSettings(settings, showId: showId)
@@ -220,6 +269,8 @@ public actor OwnAudioPodcastSource: PodcastSource {
             case .signedOut: throw SourceError.signInRejected
             case .problem(let p) where p.status == 401: throw SourceError.signInRejected
             case .problem(let p) where p.status == 404: throw SourceError.notFound
+            case .problem(let p) where p.status == 403: throw SourceError.notAllowed
+            case .problem(let p) where p.code == "feed_unreadable" || p.code == "invalid_feed_url": throw SourceError.notAFeed
             case .network, .offline: throw SourceError.network
             default: throw SourceError.server(String(describing: error))
             }

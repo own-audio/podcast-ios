@@ -1,3 +1,4 @@
+import AVFoundation
 import OwnAudioKit
 import PodcastLibrary
 import SwiftUI
@@ -65,6 +66,11 @@ struct EpisodeTranslationsSection: View {
             available = await model.offersTranslation(item)
             guard available else { return }
             await reload()
+        }
+        // The server says when a translation moves on; the poll below is for when it can't.
+        .onChange(of: model.translationEvents) {
+            guard available, model.lastTranslatedEpisode == nil || model.lastTranslatedEpisode == item.episode.key.episodeId else { return }
+            Task { await reload() }
         }
         // Asks again while one is being made, and stops when the screen goes away.
         .task(id: inProgressIds) {
@@ -170,6 +176,11 @@ struct TranslateEpisodeSheet: View {
     @State private var choices: TranslationChoices?
     @State private var language = ""
     @State private var voice = ""
+    /// The voice model; nil where the server has only one.
+    @State private var tier: String?
+    @State private var sample: AVPlayer?
+    @State private var sampleTier: String?
+    @State private var sampleError = false
     @State private var quote: TranslationQuote?
     @State private var quoting = false
     @State private var ordering = false
@@ -192,7 +203,21 @@ struct TranslateEpisodeSheet: View {
                             }
                         }
                         .accessibilityIdentifier("translate.language")
-                        let voices = choices.voices(for: language)
+                    }
+                    if !choices.tiers.isEmpty {
+                        Section {
+                            ForEach(choices.tiers) { model in
+                                tierRow(model, available: choices.tiers(for: language).contains(model))
+                            }
+                            if sampleError {
+                                Text("The sample couldn't be played.").font(.footnote).foregroundStyle(Theme.Colors.error)
+                            }
+                        } header: {
+                            Text("Voice model")
+                        }
+                    }
+                    Section {
+                        let voices = choices.voices(for: language, tier: tier)
                         if voices.isEmpty {
                             LabeledContent("Voice") { Text("No voice for this language yet.").foregroundStyle(Theme.Colors.muted) }
                         } else {
@@ -256,12 +281,101 @@ struct TranslateEpisodeSheet: View {
             }
         }
         .task { await load() }
-        // Every change of language or voice asks for a new price; the old one is never ordered.
-        .task(id: "\(language)|\(voice)") { await requote() }
-        .onChange(of: language) {
-            let voices = choices?.voices(for: language) ?? []
-            if !voices.contains(where: { $0.id == voice }) { voice = voices.first?.id ?? "" }
+        // Every change of language, model or voice asks for a new price; the old one is never ordered.
+        .task(id: "\(language)|\(tier ?? "")|\(voice)") { await requote() }
+        .onChange(of: language) { pickTierAndVoice() }
+        .onChange(of: tier) { pickTierAndVoice() }
+        .onDisappear { stopSample() }
+    }
+
+    @ViewBuilder private func tierRow(_ model: VoiceTier, available: Bool) -> some View {
+        let isChosen = tier == model.id
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Button {
+                tier = model.id
+            } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(model.label).foregroundStyle(Theme.Colors.foreground)
+                        if model.preview {
+                            Text("Preview")
+                                .font(.caption2.weight(.semibold))
+                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Capsule().fill(Theme.Colors.muted.opacity(0.18)))
+                                .foregroundStyle(Theme.Colors.muted)
+                        }
+                    }
+                    if available, let price = model.language(language)?.pricePerHourCents {
+                        Text("About \(AppModel.price(micro: price * 10_000, currency: "USD")) per hour of audio")
+                            .font(.footnote).foregroundStyle(Theme.Colors.muted)
+                    } else {
+                        Text("Not available in this language").font(.footnote).foregroundStyle(Theme.Colors.muted)
+                    }
+                    if model.preview {
+                        Text("A preview model: Google may change it or withdraw it.")
+                            .font(.caption).foregroundStyle(Theme.Colors.muted)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(!available)
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
+            .accessibilityIdentifier("translate.tier.\(model.id)")
+            if available, let url = model.language(language)?.sampleUrl {
+                let isPlaying = sampleTier == model.id
+                Button(isPlaying ? "Stop" : "Listen") {
+                    if isPlaying { stopSample() } else { playSample(url, of: model.id) }
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(isPlaying ? Text("Stop the sample of \(model.label)") : Text("Play a sample of \(model.label)"))
+            }
+            if isChosen {
+                Image(systemName: "checkmark").foregroundStyle(.tint).accessibilityHidden(true)
+            }
         }
+    }
+
+    /// One sample at a time; the episode playing is paused and not resumed by itself.
+    private func playSample(_ url: URL, of tier: String) {
+        stopSample()
+        sampleError = false
+        if model.engine.isPlaying { model.engine.pause() }
+        let item = AVPlayerItem(url: url)
+        let player = AVPlayer(playerItem: item)
+        sample = player
+        sampleTier = tier
+        player.play()
+        Task { @MainActor in
+            for await status in item.publisher(for: \.status).values where status == .failed {
+                if sample === player { stopSample(); sampleError = true }
+                return
+            }
+        }
+        Task { @MainActor in
+            for await _ in NotificationCenter.default.notifications(named: AVPlayerItem.didPlayToEndTimeNotification, object: item) {
+                if sample === player { stopSample() }
+                return
+            }
+        }
+    }
+
+    private func stopSample() {
+        sample?.pause()
+        sample = nil
+        sampleTier = nil
+    }
+
+    /// Keeps the model and voice possible for the language: the default model where the chosen
+    /// one doesn't read it, the first voice where the chosen one isn't the model's.
+    private func pickTierAndVoice() {
+        guard let choices else { return }
+        if !choices.tiers.isEmpty, !choices.tiers(for: language).contains(where: { $0.id == tier }) {
+            tier = choices.tiers(for: language).first(where: \.isDefault)?.id ?? choices.tiers(for: language).first?.id
+        }
+        let voices = choices.voices(for: language, tier: tier)
+        if !voices.contains(where: { $0.id == voice }) { voice = voices.first?.id ?? "" }
     }
 
     private var confirmTitle: String {
@@ -275,10 +389,24 @@ struct TranslateEpisodeSheet: View {
             choices = loaded
             let first = loaded.languages(preferring: AppModel.summaryLanguage).first?.code ?? ""
             language = first
-            voice = loaded.voices(for: first).first?.id ?? ""
+            tier = loaded.defaultTier
+            pickTierAndVoice()
         } catch {
             self.error = AppModel.translationMessage(for: error, fallback: String(localized: "Couldn't price this translation."))
         }
+    }
+
+    /// A model the server no longer offers: the models are read again, the default chosen,
+    /// and the listener told; the new choice asks for its own price.
+    private func modelWithdrawn(_ error: Error) async -> Bool {
+        guard let chosen = tier, chosen != choices?.defaultTier,
+              case .badRequest(let sentence)? = PaidWorkRefusal(error), sentence?.contains("voice_tier") == true else { return false }
+        model.forgetTranslationChoices(item)
+        if let fresh = try? await model.translationChoices(item) { choices = fresh }
+        tier = choices?.defaultTier
+        pickTierAndVoice()
+        self.error = String(localized: "That voice model is no longer offered. Choose another.")
+        return true
     }
 
     private func requote() async {
@@ -288,11 +416,12 @@ struct TranslateEpisodeSheet: View {
         defer { quoting = false }
         error = nil
         do {
-            let fresh = try await model.quoteTranslation(item, language: language, voice: voice)
+            let fresh = try await model.quoteTranslation(item, language: language, voice: voice, tier: tier)
             guard !Task.isCancelled else { return }
             quote = fresh
         } catch {
             guard !Task.isCancelled else { return }
+            if await modelWithdrawn(error) { return }
             self.error = AppModel.translationMessage(for: error, fallback: String(localized: "Couldn't price this translation."))
         }
     }
@@ -304,7 +433,7 @@ struct TranslateEpisodeSheet: View {
         do {
             // An answer for a translation the family already had is the one made before.
             let before = Set((try? await model.translations(item))?.map(\.id) ?? [])
-            let made = try await model.translate(item, language: language, voice: voice)
+            let made = try await model.translate(item, language: language, voice: voice, tier: tier)
             ordered(made, before.contains(made.id))
             dismiss()
         } catch {

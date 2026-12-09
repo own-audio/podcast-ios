@@ -69,6 +69,18 @@ struct SettingsView: View {
                 }
                 Section {
                     NavigationLink {
+                        PodcastIndexView()
+                    } label: {
+                        LabeledContent("Podcast Index", value: model.podcastIndexKey == nil ? String(localized: "Off") : String(localized: "On"))
+                    }
+                    .accessibilityIdentifier("settings.podcastIndex")
+                } header: {
+                    Text("Search")
+                } footer: {
+                    Text("Discover searches Apple's podcast directory. With your own free Podcast Index key, it searches that open directory too.")
+                }
+                Section {
+                    NavigationLink {
                         DownloadsView()
                     } label: {
                         LabeledContent("Downloads", value: ByteCountFormatter.string(fromByteCount: model.downloads.totalBytes, countStyle: .file))
@@ -142,7 +154,7 @@ struct SettingsView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("own.audio Podcasts is free and open source (MPL-2.0). It talks only to the feeds you follow, Apple's podcast directory and the servers you add.")
+                    Text("own.audio Podcasts is free and open source (MPL-2.0). It talks only to the feeds you follow, Apple's podcast directory, the servers you add and, with your own key, the Podcast Index.")
                 }
             }
             .navigationTitle("Settings")

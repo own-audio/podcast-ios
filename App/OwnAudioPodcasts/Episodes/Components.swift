@@ -57,6 +57,8 @@ struct EpisodeRow: View {
     let item: SourcedEpisode
     var showsShowTitle = true
     var inInbox = false
+    /// Languages the family has this episode in (own.audio translations), as codes.
+    var translatedLanguages: [String] = []
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Swipe actions are drawn by UIKit and need the colour itself, not the tint.
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .app
@@ -76,6 +78,16 @@ struct EpisodeRow: View {
                         .accessibilityLabel("In Up Next")
                 }
                 DownloadBadge(state: model.downloadState(item))
+                if !translatedLanguages.isEmpty {
+                    // Codes, not names: the row's one line has little room, and the episode
+                    // screen names them in full.
+                    Label(translatedLanguages.map { $0.uppercased() }.joined(separator: " "), systemImage: "character.bubble")
+                        .labelStyle(.titleAndIcon)
+                        .font(.caption)
+                        .foregroundStyle(.tint)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("Translated into \(translatedLanguages.map { AppModel.languageName($0) }.formatted(.list(type: .and)))"))
+                }
                 Text(ProgressText.line(episode: episode, progress: progress))
                     .font(.caption)
                     .foregroundStyle(Theme.Colors.muted)

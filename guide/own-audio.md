@@ -84,7 +84,8 @@ synthetic voice. It works from the transcript the show publishes, so only episod
 transcript can be translated. Where the server doesn't translate, or the episode has no
 transcript, none of this appears.
 
-Where it does, the [episode's page](episode.md) has a **Translations** section:
+Where it does, a show's episode list marks each translated episode with its languages
+(**CS**, **DE**…), and the [episode's page](episode.md) has a **Translations** section:
 
 - Each translation the family has is listed with its language and length (or the time left, or
   **Played**). Tap it to play it; tap it again to pause. It plays as its own episode, in the
@@ -92,18 +93,20 @@ Where it does, the [episode's page](episode.md) has a **Translations** section:
   server's note that it is for personal listening. It isn't added to Up Next, and it can't be
   downloaded.
 - One still being made shows **Translating…**, **Narrating…** or **Finishing up…**; the page
-  checks again every few seconds while it is open, and the translation turns playable when it
-  is done. One that failed is listed quietly with what it cost: nothing, or the part already
+  follows it while it is open, and the translation turns playable when it is done. One that failed is listed quietly with what it cost: nothing, or the part already
   made.
 - **Translate this episode** (or **Translate to another language**) opens a sheet: pick the
-  **Language** and the **Voice**, and the exact **Price** for this episode appears, with the
+  **Language**, the **Voice model** where the server has more than one (each with its rough
+  price per hour of audio, **Preview** on the ones Google may still change or withdraw, and
+  **Listen** for a short sample; a sample pauses the episode you're playing), and the
+  **Voice**. The exact **Price** for this episode then appears, with the
   number of characters and the server's note on personal use. The price shown is the most you
   pay; you pay only for what is actually made. **Translate** asks once more with the price,
   and the translation is paid from the family's credit. If it was made before, in the same
   language and voice, you get that one and nothing new is charged.
 
 Where you are in a translation is kept on the server for the whole family. If the family's
-credit is too low, the day's limit for paid work is reached, another narration or translation
+credit is too low, the day's limit for paid work is reached (the app names the limit), another narration or translation
 is still being made, or your email address isn't confirmed yet, the app says so.
 
 ## Discover from your server

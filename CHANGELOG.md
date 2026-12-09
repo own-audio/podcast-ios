@@ -8,6 +8,40 @@ All notable changes to own.audio Podcasts. The format follows
 
 ### Added
 
+- **Following on an own.audio server** with **Share with the family**: Add a Show, a show
+  found in Discover and OPML import follow on the server (`POST /podcasts` with `visibility`),
+  and Show Settings has the switch for a show you followed
+  (`PUT /podcasts/{id}/visibility`, changed at once). **Unfollow** works there too
+  (`DELETE /podcasts/{id}`), for whoever followed the show or a family admin; anyone else is
+  told so. When the family has translations of the show's episodes, the confirmation says they
+  are deleted with it (`/translation/feeds/{id}/count`, P10c).
+- **Saving a show's episodes on an own.audio server**, in Show Settings: **Save new episodes**
+  (`PATCH /podcasts/{id}` `auto_store`, the web console's words) and **Save Earlier
+  Episodes…**, which counts what isn't stored yet with its rough size (`POST
+  /podcasts/{id}/store`, `preview`), then saves all or the newest 10. Only for a feed the
+  server fetches, on servers that report `auto_store`.
+- **Voice models when translating** (P10b): where the server offers more than one
+  (`/narration/voice-tiers`), the sheet lists them with the price per hour of audio for the
+  language, **Preview** and Google's caveat, and **Listen** for the website's sample (one at a
+  time; the episode playing is paused and not resumed). The model goes with the quote and the
+  order (`voice_tier`, left out for the default); a model withdrawn meanwhile is read again and
+  the default picked. The daily limit for paid work is named when the refusal carries it
+  (`daily_cap_micro`). An episode's translations follow `translation` events on `/events`,
+  with the 8-second poll kept for when the stream is down.
+- **Podcast Index search with your own key** (P9): Settings → Search → Podcast Index takes
+  an API key and secret, checks them with one search and keeps them in the Keychain. Discover's
+  search then asks Apple and the Podcast Index together (signed `X-Auth-*` headers, dead feeds
+  left out) and adds the index's shows Apple didn't find after Apple's; either one failing
+  still answers. An own.audio catalogue stays on its own. PRIVACY.md and the About footer say
+  so.
+- **"What's new in own.podcast"** (P11): Siri reads out the three newest episodes in New
+  Episodes with their shows, playing nothing; in Shortcuts too, phrases in all seven languages.
+- **iPad split view** (P11): at regular width the Shows tab is a list of shows with the chosen
+  show's page beside it (`ShowsSplitView`); a narrow window keeps the grid. UI test
+  `IPadSplitViewTests`.
+- **Translated episodes marked** in a show's list with their languages, from one
+  `/translation/feeds/{id}` per show (P10a). Strings in all seven languages.
+
 - **Translated episodes** (own.audio servers that translate, P10a–b): an episode with a
   transcript has a **Translations** section listing the family's translations with their
   language and length. A finished one plays as its own episode, marked **Machine translation ·

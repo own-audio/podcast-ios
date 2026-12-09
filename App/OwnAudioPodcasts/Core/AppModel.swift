@@ -157,6 +157,11 @@ final class AppModel {
     @ObservationIgnored var openRefreshTask: Task<Void, Never>?
     /// How many times a server's live update read the lists again (for the UI tests).
     private(set) var liveReloads = 0
+    private(set) var podcastIndexKey: PodcastIndexKey? = PodcastIndexKey.load()
+    /// Counts `translation` events, with the episode of the last one: an episode's page reads
+    /// its translations again when they move, instead of waiting for its next poll.
+    private(set) var translationEvents = 0
+    @ObservationIgnored private(set) var lastTranslatedEpisode: String?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     /// Stores positions past memory every minute while playing, and at once on pause, seek, stop.
     @ObservationIgnored private(set) var positionReporter: PositionReporter!
@@ -560,12 +565,15 @@ final class AppModel {
 
     /// `reload: false` leaves the lists and the gPodder sync to the caller: an import follows
     /// many shows and reads the lists once at the end.
+    /// `shared`: on an own.audio server, everyone in the family sees the show.
     @discardableResult
-    func follow(_ feedURL: URL, into ref: SourceRef = .phone, reload: Bool = true) async throws -> SourcedShow {
+    func follow(_ feedURL: URL, into ref: SourceRef = .phone, shared: Bool = false, reload: Bool = true) async throws -> SourcedShow {
         guard let source = source(ref) else { throw SourceError.notFound }
         let show: Show
         if case .library(_, let library) = ref, let abs = source as? AudiobookshelfPodcastSource {
             show = try await abs.follow(feedURL: feedURL, libraryId: library)
+        } else if let ownAudio = source as? OwnAudioPodcastSource {
+            show = try await ownAudio.follow(feedURL: feedURL, shared: shared)
         } else {
             show = try await source.follow(feedURL: feedURL)
         }
@@ -574,6 +582,45 @@ final class AppModel {
             if ref == .phone { scheduleSync() }
         }
         return SourcedShow(source: ref.serverId.map { .server($0) } ?? .phone, show: show)
+    }
+
+    /// Where a show can be shared with the family when it is followed: an own.audio server.
+    func offersSharing(_ ref: SourceRef) -> Bool {
+        source(ref) is OwnAudioPodcastSource
+    }
+
+    /// The phone's own shows, and an own.audio server's (whose owner or a family admin may
+    /// remove them). Audiobookshelf would delete the show and its files for everyone on the
+    /// server, which is not a player's to do.
+    func canUnfollow(_ show: SourcedShow) -> Bool {
+        show.source == .phone || source(show.source) is OwnAudioPodcastSource
+    }
+
+    /// Whether the family sees an own.audio show; nil elsewhere or while unknown.
+    func isShared(_ show: SourcedShow) async -> Bool? {
+        guard let ownAudio = source(show.source) as? OwnAudioPodcastSource else { return nil }
+        return await ownAudio.isShared(showId: show.show.id)
+    }
+
+    func setShared(_ shared: Bool, _ show: SourcedShow) async throws {
+        guard let ownAudio = source(show.source) as? OwnAudioPodcastSource else { throw SourceError.unsupported }
+        try await ownAudio.setShared(shared, showId: show.show.id)
+    }
+
+    func storesNewEpisodes(_ show: SourcedShow) async -> Bool? {
+        guard let ownAudio = source(show.source) as? OwnAudioPodcastSource else { return nil }
+        return await ownAudio.storesNewEpisodes(showId: show.show.id)
+    }
+
+    func setStoresNewEpisodes(_ on: Bool, _ show: SourcedShow) async throws {
+        guard let ownAudio = source(show.source) as? OwnAudioPodcastSource else { throw SourceError.unsupported }
+        try await ownAudio.setStoresNewEpisodes(on, showId: show.show.id)
+    }
+
+    func storeEpisodes(_ show: SourcedShow, latest: Int? = nil, preview: Bool) async throws -> (episodes: Int, bytes: Int64) {
+        guard let ownAudio = source(show.source) as? OwnAudioPodcastSource else { throw SourceError.unsupported }
+        let answer = try await ownAudio.storeEpisodes(showId: show.show.id, latest: latest, preview: preview)
+        return (answer.episodes, answer.estimatedBytes)
     }
 
     func unfollow(_ show: SourcedShow) async {
@@ -841,8 +888,39 @@ final class AppModel {
 
     // MARK: - Searching
 
+    /// With the listener's own Podcast Index key, Apple's search is joined by the index's: the
+    /// shows Apple doesn't know come after its own. An own.audio catalogue stays on its own, so
+    /// nothing typed there leaves the server.
     func search(_ term: String) async throws -> [ShowSearchResult] {
-        try await showCatalogue.search(term)
+        let catalogue = showCatalogue
+        guard catalogue is AppleShowCatalogue, let podcastIndex else { return try await catalogue.search(term) }
+        async let apple = catalogue.search(term)
+        async let index = podcastIndex.search(term)
+        // Either alone is still an answer; both failing is Apple's error.
+        let fromIndex: [ShowSearchResult]? = try? await index
+        do {
+            return ShowSearchResult.merging(try await apple, fromIndex ?? [])
+        } catch {
+            guard let fromIndex else { throw error }
+            return fromIndex
+        }
+    }
+
+    /// Searches the Podcast Index, where the listener added a key.
+    var podcastIndex: PodcastIndexSearch? {
+        podcastIndexKey.map { PodcastIndexSearch(key: $0.key, secret: $0.secret, session: Self.session) }
+    }
+
+    /// Checks a key with one search before keeping it.
+    func setPodcastIndexKey(_ key: PodcastIndexKey?) async throws {
+        guard let key else {
+            PodcastIndexKey.remove()
+            podcastIndexKey = nil
+            return
+        }
+        _ = try await PodcastIndexSearch(key: key.key, secret: key.secret, session: Self.session).search("news", limit: 1)
+        try key.save()
+        podcastIndexKey = key
     }
 
     // MARK: - Servers
@@ -1543,6 +1621,8 @@ final class AppModel {
             message ?? String(localized: "own.audio didn't create the account.")
         case SourceError.notAFeed:
             String(localized: "That address is not a podcast feed.")
+        case SourceError.notAllowed:
+            String(localized: "Only whoever followed this show, or a family admin, can change it.")
         case SourceError.signInRejected, AudiobookshelfError.invalidCredentials, GPodderError.unauthorized, OwnAudioError.problem:
             String(localized: "The name or password is wrong.")
         case AudiobookshelfError.signedOut, OwnAudioError.signedOut:
@@ -1783,9 +1863,12 @@ extension AppModel {
                 var wait: Duration = .seconds(2)
                 while !Task.isCancelled {
                     do {
-                        for try await _ in source.libraryChanges() {
+                        for try await change in source.liveChanges() {
                             wait = .seconds(2)
-                            self?.scheduleReload()
+                            switch change {
+                            case .library: self?.scheduleReload()
+                            case .translation(let episodeId): self?.translationMoved(episodeId)
+                            }
                         }
                     } catch {}
                     try? await Task.sleep(for: wait)
@@ -1793,6 +1876,11 @@ extension AppModel {
                 }
             }
         }
+    }
+
+    private func translationMoved(_ episodeId: String?) {
+        lastTranslatedEpisode = episodeId
+        translationEvents += 1
     }
 
     private func scheduleReload() {

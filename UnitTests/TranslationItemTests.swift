@@ -77,4 +77,39 @@ struct TranslationItemTests {
         #expect(choices.voices(for: "cs").map(\.id) == ["cs-1"])
         #expect(choices.voices(for: "pl").isEmpty)
     }
+
+    @Test("the daily limit is named when the refusal says it")
+    func dailyCapFigure() throws {
+        let json = #"{"type":"x","title":"x","status":409,"code":"daily_cap_reached","spent_today_micro":4900000,"daily_cap_micro":5000000}"#
+        let error = OwnAudioError.problem(try JSONDecoder.ownAudio.decode(Problem.self, from: Data(json.utf8)))
+        let limit = AppModel.price(micro: 5_000_000, currency: "USD")
+        #expect(AppModel.translationMessage(for: error, fallback: "x") == String(localized: "Today's limit for paid work (\(limit)) is reached. Try again tomorrow."))
+    }
+
+    @Test("with two voice models, each language offers the models that read it, and their voices")
+    func tiers() throws {
+        let tiers = try JSONDecoder.ownAudio.decode([VoiceTier].self, from: Data(#"""
+        [{"id":"chirp3_hd","label":"Chirp 3: HD","model":null,"preview":false,"default":true,
+          "languages":[{"language":"cs","price_per_hour_cents":120,"price_per_million_chars_cents":3200,"sample_url":"https://www.own.audio/samples/voices/cs-chirp3-hd.mp3"},
+                       {"language":"en","price_per_hour_cents":110,"price_per_million_chars_cents":3200,"sample_url":null}]},
+         {"id":"gemini_flash","label":"Gemini Flash","model":"gemini-2.5-flash-preview-tts","preview":true,"default":false,
+          "languages":[{"language":"en","price_per_hour_cents":90,"price_per_million_chars_cents":2000}]}]
+        """#.utf8))
+        let choices = TranslationChoices(
+            languages: [.init(code: "cs", label: "Czech"), .init(code: "en", label: "English")],
+            voices: [
+                .init(id: "cs-1", displayName: "Karel", language: "cs", gender: "male", tier: "chirp3_hd"),
+                .init(id: "en-1", displayName: "Ann", language: "en", gender: "female", tier: "chirp3_hd"),
+                .init(id: "en-g", displayName: "Kore", language: "en", gender: "female", tier: "gemini_flash"),
+            ],
+            tiers: tiers
+        )
+        #expect(choices.defaultTier == "chirp3_hd")
+        #expect(choices.tiers(for: "en").map(\.id) == ["chirp3_hd", "gemini_flash"])
+        #expect(choices.tiers(for: "cs").map(\.id) == ["chirp3_hd"])
+        #expect(choices.voices(for: "en").map(\.id) == ["en-1"])
+        #expect(choices.voices(for: "en", tier: "gemini_flash").map(\.id) == ["en-g"])
+        #expect(tiers[0].language("cs")?.sampleUrl?.lastPathComponent == "cs-chirp3-hd.mp3")
+        #expect(tiers[1].preview && !tiers[1].isDefault && tiers[1].language("en")?.pricePerHourCents == 90)
+    }
 }

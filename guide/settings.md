@@ -23,6 +23,15 @@ its [server page](servers.md#the-server-page); swipe one to the left to remove i
   one **Export Shows from …** per source (**This Device**, or a server's name). Only shows
   with a feed address are in the file.
 
+## Search
+
+**Podcast Index** says **On** or **Off**. Discover searches Apple's podcast directory; with
+your own free key from the Podcast Index (**Get a Free Key**), it searches that open directory
+too. Enter the **API Key** and **API Secret** and tap **Save**: the app tries one search with
+them first, and says so if the Podcast Index doesn't accept them. What you search for in
+Discover then goes to the Podcast Index as well; the key stays on this iPhone. **Remove Key**
+stops that. An own.audio server's catalog, where Discover uses one, is never mixed with it.
+
 ## Downloads and Offline Mode
 
 | Setting | Default | What it does |

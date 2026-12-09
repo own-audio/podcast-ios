@@ -6,14 +6,26 @@ import PodcastLibrary
 struct TranslationChoices: Sendable, Equatable {
     var languages: [NarrationLanguage]
     var voices: [NarrationVoice]
+    /// The voice models, when the server offers more than one; empty otherwise, and then every
+    /// voice is the default model's.
+    var tiers: [VoiceTier] = []
 
-    func voices(for language: String) -> [NarrationVoice] {
-        voices.filter { $0.language == language }
+    var defaultTier: String? { (tiers.first(where: \.isDefault) ?? tiers.first)?.id }
+
+    /// The language's voices of one model; `tier` nil (or one model only) means the default's.
+    func voices(for language: String, tier: String? = nil) -> [NarrationVoice] {
+        let tier = tier ?? defaultTier
+        return voices.filter { $0.language == language && (tier == nil || ($0.tier ?? defaultTier) == tier) }
     }
 
-    /// Only languages that have a voice, the listener's own first.
+    /// The models that read this language, in the server's order.
+    func tiers(for language: String) -> [VoiceTier] {
+        tiers.filter { $0.language(language) != nil && !voices(for: language, tier: $0.id).isEmpty }
+    }
+
+    /// Only languages that have a voice in some model, the listener's own first.
     func languages(preferring preferred: String) -> [NarrationLanguage] {
-        let voiced = languages.filter { !voices(for: $0.code).isEmpty }
+        let voiced = languages.filter { code in voices.contains { $0.language == code.code } }
         return voiced.filter { $0.code == preferred } + voiced.filter { $0.code != preferred }
     }
 }
@@ -50,21 +62,48 @@ extension AppModel {
         guard case .server(let id) = item.source, let source = ownAudioSource(for: item) else { throw SourceError.unsupported }
         if let known = translationChoicesByServer[id] { return known }
         async let languages = source.client.narrationLanguages()
-        async let voices = source.client.narrationVoices()
-        let choices = TranslationChoices(languages: try await languages, voices: try await voices)
+        // A server without the list has one model only, and says so by not answering.
+        let tiers = (try? await source.client.voiceTiers()) ?? []
+        let voices = try await source.client.narrationVoices(tier: tiers.count > 1 ? "all" : nil)
+        let choices = TranslationChoices(languages: try await languages, voices: voices, tiers: tiers.count > 1 ? tiers : [])
         translationChoicesByServer[id] = choices
         return choices
     }
 
-    func quoteTranslation(_ item: SourcedEpisode, language: String, voice: String) async throws -> TranslationQuote {
+    /// The languages each episode of an own.audio show is translated into, finished ones only:
+    /// one request marks the whole list. Empty without the module, or when it can't be asked.
+    func translatedLanguages(_ show: SourcedShow) async -> [String: [String]] {
+        guard case .server(let id) = show.source, let source = source(show.source) as? OwnAudioPodcastSource else { return [:] }
+        if translationServers[id] == nil { translationServers[id] = await source.learnModules().contains(.translation) }
+        guard translationServers[id] == true, let all = try? await source.client.translations(feedId: show.show.id) else { return [:] }
+        var out: [String: [String]] = [:]
+        for translation in all where translation.isPlayable {
+            out[translation.episodeId, default: []].append(translation.targetLanguage)
+        }
+        return out.mapValues { Array(Set($0)).sorted() }
+    }
+
+    /// How many of the family's translations unfollowing the show deletes with it.
+    func translationCount(_ show: SourcedShow) async -> Int {
+        guard case .server(let id) = show.source, translationServers[id] == true,
+              let source = source(show.source) as? OwnAudioPodcastSource else { return 0 }
+        return (try? await source.client.translationCount(feedId: show.show.id)) ?? 0
+    }
+
+    /// Forgets the server's voice models, after one was withdrawn.
+    func forgetTranslationChoices(_ item: SourcedEpisode) {
+        if case .server(let id) = item.source { translationChoicesByServer[id] = nil }
+    }
+
+    func quoteTranslation(_ item: SourcedEpisode, language: String, voice: String, tier: String?) async throws -> TranslationQuote {
         guard let source = ownAudioSource(for: item) else { throw SourceError.unsupported }
-        return try await source.client.quoteTranslation(episodeId: item.episode.key.episodeId, language: language, voice: voice)
+        return try await source.client.quoteTranslation(episodeId: item.episode.key.episodeId, language: language, voice: voice, tier: tier)
     }
 
     /// Paid: orders the translation the listener confirmed at the quoted price.
-    func translate(_ item: SourcedEpisode, language: String, voice: String) async throws -> EpisodeTranslation {
+    func translate(_ item: SourcedEpisode, language: String, voice: String, tier: String?) async throws -> EpisodeTranslation {
         guard let source = ownAudioSource(for: item) else { throw SourceError.unsupported }
-        return try await source.client.translate(episodeId: item.episode.key.episodeId, language: language, voice: voice)
+        return try await source.client.translate(episodeId: item.episode.key.episodeId, language: language, voice: voice, tier: tier)
     }
 
     /// Plays a finished translation from where the family left it; never added to Up Next.
@@ -106,12 +145,16 @@ extension AppModel {
     }
 
     /// What the listener is told when a quote or an order is refused.
-    nonisolated static func translationMessage(for error: Error, fallback: String) -> String {
+    nonisolated static func translationMessage(for error: Error, fallback: String, currency: String = "USD") -> String {
         switch PaidWorkRefusal(error) {
         case .insufficientCredit:
             String(localized: "There isn't enough credit in the family for this.")
         case .dailyCapReached:
-            String(localized: "Today's limit for paid work is reached. Try again tomorrow.")
+            if let cap = PaidWorkRefusal.dailyCapMicro(of: error) {
+                String(localized: "Today's limit for paid work (\(price(micro: cap, currency: currency))) is reached. Try again tomorrow.")
+            } else {
+                String(localized: "Today's limit for paid work is reached. Try again tomorrow.")
+            }
         case .tooManyJobs:
             String(localized: "A narration or translation is already being made for your family. Wait for it to finish.")
         case .emailUnverified:

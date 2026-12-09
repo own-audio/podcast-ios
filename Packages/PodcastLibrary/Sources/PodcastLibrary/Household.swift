@@ -81,8 +81,8 @@ public protocol HouseholdSource: PodcastSource {
     func revokeSession(id: String) async throws
     /// Every device out, this one included; the server then needs a fresh sign-in.
     func signOutEverywhere() async throws
-    /// One value each time something the account sees changed; ends with the connection.
-    nonisolated func libraryChanges() -> AsyncThrowingStream<Void, Error>
+    /// What the server says changed: the library, or a translation; ends with the connection.
+    nonisolated func liveChanges() -> AsyncThrowingStream<LiveChange, Error>
 }
 
 extension OwnAudioPodcastSource: HouseholdSource {
@@ -165,12 +165,14 @@ extension OwnAudioPodcastSource: HouseholdSource {
         try await translating { try await client.revokeAllSessions() }
     }
 
-    public nonisolated func libraryChanges() -> AsyncThrowingStream<Void, Error> {
+    public nonisolated func liveChanges() -> AsyncThrowingStream<LiveChange, Error> {
         let events = client.events()
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    for try await event in events where event.type == "library" { continuation.yield(()) }
+                    for try await event in events {
+                        if let change = LiveChange(event) { continuation.yield(change) }
+                    }
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
@@ -186,5 +188,23 @@ extension OwnAudioPodcastSource: HouseholdSource {
             expiresAt: ISO8601DateFormatter().date(from: i.expiresAt)
                 ?? { let f = ISO8601DateFormatter(); f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]; return f.date(from: i.expiresAt) }()
         )
+    }
+}
+
+/// What an own.audio server's `/events` stream says changed.
+public enum LiveChange: Sendable, Equatable {
+    /// Something the account sees changed: read the change feed.
+    case library
+    /// A translation moved on (translating, narrating, finished, failed), of this episode.
+    case translation(episodeId: String?)
+
+    init?(_ event: LiveEvent) {
+        switch event.type {
+        case "library": self = .library
+        case "translation":
+            let fields = (try? JSONSerialization.jsonObject(with: Data(event.data.utf8))) as? [String: Any]
+            self = .translation(episodeId: fields?["episode_id"] as? String)
+        default: return nil
+        }
     }
 }

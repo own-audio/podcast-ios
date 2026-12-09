@@ -102,6 +102,24 @@ struct ContinueListeningIntent: AudioPlaybackIntent {
     }
 }
 
+/// "What's new in own.podcast": the newest episodes in New Episodes, read out, nothing played.
+struct WhatsNewIntent: AppIntent {
+    static let title: LocalizedStringResource = "What's New"
+    static let description = IntentDescription("Tells you the newest episodes of the shows you follow.")
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let model = AppModel.shared
+        if !model.hasLoaded { await model.load() }
+        let newest = model.inbox.filter(model.canPlay).prefix(3)
+        guard !newest.isEmpty else { return .result(dialog: "Your shows have no new episodes.") }
+        let lines = newest.map { item in
+            model.show(for: item).map { "\(item.episode.title) (\($0.title))" } ?? item.episode.title
+        }
+        return .result(dialog: "New episodes: \(lines.formatted(.list(type: .and))).")
+    }
+}
+
 /// Siri can't be asked where to continue: the newer position wins, as in the car.
 @MainActor
 private func play(_ item: SourcedEpisode, model: AppModel) async throws {
@@ -146,6 +164,15 @@ struct PodcastShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Play a Show",
             systemImageName: "mic"
+        )
+        AppShortcut(
+            intent: WhatsNewIntent(),
+            phrases: [
+                "What's new in \(.applicationName)",
+                "What's new on \(.applicationName)",
+            ],
+            shortTitle: "What's New",
+            systemImageName: "sparkles"
         )
     }
 }

@@ -24,6 +24,8 @@ public enum SourceError: Error, Sendable, Equatable {
     case notFound
     case notAFeed
     case unsupported
+    /// The server refuses this listener: someone else's show, for example.
+    case notAllowed
     case signInRejected
     case server(String)
 }

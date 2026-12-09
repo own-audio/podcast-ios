@@ -138,6 +138,46 @@ struct TranslationTests {
         #expect(request.httpMethod == "PUT" && request.url?.path == "/api/v2/me/progress/translation/t1")
     }
 
+    @Test("a quote names the voice model only when one was picked")
+    func quoteTier() async throws {
+        let (client, mock) = await client { _ in Self.json(#"{"char_count":1,"quoted_price_micro":100,"currency":"USD","notice":"n"}"#) }
+        _ = try await client.quoteTranslation(episodeId: "e1", language: "en", voice: "en-g", tier: "gemini_flash")
+        _ = try await client.quoteTranslation(episodeId: "e1", language: "en", voice: "en-1")
+        let bodies = try await mock.requestLog().map { try #require(try JSONSerialization.jsonObject(with: Self.body($0)) as? [String: String]) }
+        #expect(bodies[0]["voice_tier"] == "gemini_flash")
+        #expect(bodies[1]["voice_tier"] == nil && bodies[1].count == 2)
+    }
+
+    @Test("voice models, and every model's voices")
+    func tiers() async throws {
+        let (client, mock) = await client { request in
+            request.url?.path.hasSuffix("voice-tiers") == true
+                ? Self.json(#"[{"id":"chirp3_hd","label":"Chirp 3: HD","model":null,"preview":false,"default":true,"languages":[{"language":"en","price_per_hour_cents":110,"price_per_million_chars_cents":3200,"sample_url":"https://www.own.audio/samples/voices/en-chirp3-hd.mp3"}]}]"#)
+                : Self.json(#"[{"id":"en-g","display_name":"Kore","language":"en","gender":"female","price_per_hour_cents":90,"tier":"gemini_flash","tier_preview":true}]"#)
+        }
+        let tiers = try await client.voiceTiers()
+        #expect(tiers.map(\.id) == ["chirp3_hd"] && tiers[0].isDefault && tiers[0].language("en")?.pricePerHourCents == 110)
+        let voices = try await client.narrationVoices(tier: "all")
+        #expect(voices.first?.tier == "gemini_flash")
+        let urls = await mock.requestLog().compactMap(\.url)
+        #expect(urls[0].path == "/api/v2/narration/voice-tiers")
+        #expect(urls[1].path == "/api/v2/narration/voices" && urls[1].query == "tier=all")
+    }
+
+    @Test("the daily limit's figure is kept from the refusal")
+    func dailyCap() async throws {
+        let (client, _) = await client { _ in
+            Self.json(#"{"type":"urn:own-audio:problem:daily_cap_reached","title":"Conflict","status":409,"code":"daily_cap_reached","spent_today_micro":4900000,"daily_cap_micro":5000000}"#, status: 409)
+        }
+        do {
+            _ = try await client.translate(episodeId: "e1", language: "cs", voice: "v")
+            Issue.record("expected a refusal")
+        } catch {
+            #expect(PaidWorkRefusal(error) == .dailyCapReached)
+            #expect(PaidWorkRefusal.dailyCapMicro(of: error) == 5_000_000)
+        }
+    }
+
     private static func body(_ request: URLRequest) -> Data {
         if let body = request.httpBody { return body }
         guard let stream = request.httpBodyStream else { return Data() }

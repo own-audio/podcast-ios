@@ -11,6 +11,7 @@ struct OPMLImportView: View {
     let document: OPMLDocument
 
     @State private var target: SourceRef = .phone
+    @State private var shared = false
     /// By `OPMLImport.Entry.id`.
     @State private var selected: Set<String> = []
     @State private var phase: Phase = .choosing
@@ -77,6 +78,7 @@ struct OPMLImportView: View {
                     ForEach(model.followTargets, id: \.self) { ref in Text(model.sourceName(ref)).tag(ref) }
                 }
                 .accessibilityIdentifier("opml.target")
+                ShareWithFamilyToggle(target: target, shared: $shared)
             }
         }
         let entries = entries
@@ -167,7 +169,7 @@ struct OPMLImportView: View {
         phase = .importing(done: 0, total: feeds.count)
         // Not tied to the view: closing the app's other screens mustn't stop it half way.
         Task {
-            let results = await model.importShows(feeds, into: target) { done in
+            let results = await model.importShows(feeds, into: target, shared: shared) { done in
                 if case .importing = phase { phase = .importing(done: done, total: feeds.count) }
             }
             phase = .finished(results)

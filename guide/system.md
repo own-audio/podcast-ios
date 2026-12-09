@@ -30,12 +30,14 @@ time left. Tap an episode to play it. With nothing to show, it says **Nothing ne
 
 ## Siri and Shortcuts
 
-Two actions work with Siri without any setup, and are in the Shortcuts app:
+Three actions work with Siri without any setup, and are in the Shortcuts app:
 
 - **Continue Listening**: goes on with the episode you were listening to. Say, for example,
   "Continue listening in own.podcast" or "Resume my podcast in own.podcast".
 - **Play a Show**: plays a show you follow, the episode you are in or else its newest. Say
   "Play *show name* in own.podcast".
+- **What's New**: Siri reads out the three newest episodes in New Episodes, with their shows,
+  and plays nothing. Say "What's new in own.podcast".
 
 ## AirPlay
 

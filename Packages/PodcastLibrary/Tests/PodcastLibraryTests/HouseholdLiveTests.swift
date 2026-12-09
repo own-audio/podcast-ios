@@ -43,7 +43,7 @@ struct HouseholdLiveTests {
         let before = try await client.progress(.episode, id: episode.id)
 
         let heard = Task {
-            for try await _ in source.libraryChanges() { return true }
+            for try await change in source.liveChanges() where change == .library { return true }
             return false
         }
         try await Task.sleep(for: .seconds(2))

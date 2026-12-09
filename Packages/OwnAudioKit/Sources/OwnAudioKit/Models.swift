@@ -114,6 +114,8 @@ public struct Problem: Decodable, Sendable, Equatable, Error {
     /// The two-factor challenge, when `code` is `mfa_required`.
     public let mfaToken: String?
     public let mfaMethods: [String]?
+    /// `daily_cap_reached`: the family's limit, in micro-units.
+    public let dailyCapMicro: Int64?
 }
 
 /// A page of a list; `next` is absent on the last one.
@@ -409,6 +411,12 @@ public struct LiveEvent: Sendable, Equatable {
     /// For resuming with `Last-Event-ID`.
     public let id: String?
     public let data: String
+
+    public init(type: String, id: String?, data: String) {
+        self.type = type
+        self.id = id
+        self.data = data
+    }
 }
 
 /// Reads a `text/event-stream` (the HTML standard's rules, without `retry`): fields until a

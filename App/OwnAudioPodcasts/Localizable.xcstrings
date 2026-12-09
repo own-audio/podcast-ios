@@ -1925,6 +1925,52 @@
         }
       }
     },
+    "A preview model: Google may change it or withdraw it.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkušební model: Google ho může změnit nebo stáhnout."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skúšobný model: Google ho môže zmeniť alebo stiahnuť."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Előzetes modell: a Google módosíthatja vagy visszavonhatja."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Vorschaumodell: Google kann es ändern oder zurückziehen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modèle en préversion : Google peut le modifier ou le retirer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modelo en vista previa: Google puede cambiarlo o retirarlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modello in anteprima: Google potrebbe modificarlo o ritirarlo."
+          }
+        }
+      }
+    },
     "A shared own.audio server with sample shows, to look around without an account.": {
       "localizations": {
         "cs": {
@@ -2109,6 +2155,98 @@
         }
       }
     },
+    "API Key": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klíč API"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kľúč API"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-kulcs"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Schlüssel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé d’API"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave de API"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave API"
+          }
+        }
+      }
+    },
+    "API Secret": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tajný klíč API"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tajný kľúč API"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-titok"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Geheimnis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret d’API"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secreto de API"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segreto API"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "cs": {
@@ -2151,6 +2289,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Informazioni"
+          }
+        }
+      }
+    },
+    "About %@ per hour of audio": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asi %@ za hodinu nahrávky"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Približne %@ za hodinu nahrávky"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kb. %@ hangóránként"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwa %@ pro Stunde Audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environ %@ par heure d’audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unos %@ por hora de audio"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Circa %@ per ora di audio"
           }
         }
       }
@@ -4732,6 +4916,52 @@
         }
       }
     },
+    "Choose a Show": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte pořad"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte reláciu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válasszon egy műsort"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähl eine Sendung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez une émission"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un programa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un programma"
+          }
+        }
+      }
+    },
     "Clear Questions": {
       "localizations": {
         "cs": {
@@ -5464,6 +5694,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile caricare"
+          }
+        }
+      }
+    },
+    "Couldn't change that setting": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nastavení se nepodařilo změnit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodarilo sa zmeniť nastavenie"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem sikerült módosítani a beállítást"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Einstellung konnte nicht geändert werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de modifier ce réglage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido cambiar ese ajuste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile modificare l’impostazione"
+          }
+        }
+      }
+    },
+    "Couldn't change who can see this show": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodařilo se změnit, kdo pořad uvidí"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodarilo sa zmeniť, kto reláciu uvidí"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem sikerült módosítani, ki láthatja ezt a műsort"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer diese Sendung sehen kann, konnte nicht geändert werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de modifier qui peut voir cette émission"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido cambiar quién puede ver este programa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile modificare chi può vedere questo programma"
           }
         }
       }
@@ -6246,6 +6568,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scopri ha bisogno della rete; i tuoi programmi li trovi anche offline."
+          }
+        }
+      }
+    },
+    "Discover searches Apple's podcast directory. With your own free Podcast Index key, it searches that open directory too.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objevovat hledá v adresáři podcastů Applu. S vlastním bezplatným klíčem k Podcast Indexu hledá i v tomto otevřeném adresáři."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objavovať hľadá v adresári podcastov Apple. S vlastným bezplatným kľúčom k Podcast Indexu hľadá aj v tomto otvorenom adresári."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Felfedezés az Apple podcastkatalógusában keres. Saját, ingyenes Podcast Index-kulccsal ebben a nyílt katalógusban is."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entdecken sucht in Apples Podcastverzeichnis. Mit deinem eigenen kostenlosen Podcast-Index-Schlüssel auch in diesem offenen Verzeichnis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrir cherche dans l’annuaire de podcasts d’Apple. Avec votre propre clé gratuite du Podcast Index, aussi dans cet annuaire ouvert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descubrir busca en el directorio de podcasts de Apple. Con tu propia clave gratuita del Podcast Index, también en ese directorio abierto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri cerca nel catalogo dei podcast di Apple. Con la tua chiave gratuita del Podcast Index, anche in quel catalogo aperto."
           }
         }
       }
@@ -7400,6 +7768,52 @@
         }
       }
     },
+    "Everyone in your family sees this show and its episodes.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pořad i jeho epizody uvidí všichni ve vaší rodině."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reláciu aj jej epizódy uvidia všetci vo vašej rodine."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A családjában mindenki látja ezt a műsort és az epizódjait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle in deiner Familie sehen diese Sendung und ihre Folgen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les membres de votre famille voient cette émission et ses épisodes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toda tu familia ve este programa y sus episodios."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutti nella tua famiglia vedono questo programma e i suoi episodi."
+          }
+        }
+      }
+    },
     "Export Shows": {
       "localizations": {
         "cs": {
@@ -8550,6 +8964,52 @@
         }
       }
     },
+    "Get a Free Key": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získat klíč zdarma"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Získať kľúč zadarmo"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingyenes kulcs igénylése"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlosen Schlüssel holen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenir une clé gratuite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtener una clave gratis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottieni una chiave gratuita"
+          }
+        }
+      }
+    },
     "Goes on with the episode you were listening to.": {
       "localizations": {
         "cs": {
@@ -9516,6 +9976,52 @@
         }
       }
     },
+    "Its episodes appear here.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zde se objeví jeho epizody."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu sa zobrazia jej epizódy."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az epizódjai itt jelennek meg."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihre Folgen erscheinen hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses épisodes s’affichent ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sus episodios aparecen aquí."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I suoi episodi compaiono qui."
+          }
+        }
+      }
+    },
     "Its shows leave this device. Nothing changes on the server.": {
       "localizations": {
         "cs": {
@@ -10294,6 +10800,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Librerie"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslechnout"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vypočuť"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meghallgatás"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anhören"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta"
           }
         }
       }
@@ -11402,6 +11954,52 @@
         }
       }
     },
+    "New episodes: %@.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové epizody: %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nové epizódy: %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új epizódok: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Folgen: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveaux épisodes : %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Episodios nuevos: %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovi episodi: %@."
+          }
+        }
+      }
+    },
     "Newest %lld": {
       "localizations": {
         "cs": {
@@ -12092,6 +12690,98 @@
         }
       }
     },
+    "Not available in this language": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto jazyce není k dispozici"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V tomto jazyku nie je k dispozícii"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezen a nyelven nem érhető el"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser Sprache nicht verfügbar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponible dans cette langue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible en este idioma"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non disponibile in questa lingua"
+          }
+        }
+      }
+    },
+    "Not saved yet: %lld · about %@. They are fetched from the feed and count towards your family's storage.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatím neuloženo: %lld · asi %@. Stáhnou se z kanálu a započítají se do úložiště vaší rodiny."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zatiaľ neuložené: %lld · asi %@. Stiahnu sa z kanála a započítajú sa do úložiska vašej rodiny."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még nincs mentve: %lld · kb. %@. A csatornából töltődnek le, és beleszámítanak a családja tárhelyébe."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht gespeichert: %lld · etwa %@. Sie werden aus dem Feed geladen und zählen zum Speicher deiner Familie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore enregistrés : %lld · environ %@. Ils sont récupérés depuis le flux et comptent dans le stockage de votre famille."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún sin guardar: %lld · unos %@. Se descargan del feed y cuentan para el almacenamiento de tu familia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non ancora salvati: %lld · circa %@. Vengono scaricati dal feed e contano nello spazio della tua famiglia."
+          }
+        }
+      }
+    },
     "Nothing Downloaded": {
       "localizations": {
         "cs": {
@@ -12736,6 +13426,52 @@
         }
       }
     },
+    "On": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnuto"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnuté"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attivo"
+          }
+        }
+      }
+    },
     "On %@ in a browser, Podcasts → Follow does the same; shows followed there appear here.": {
       "localizations": {
         "cs": {
@@ -12916,6 +13652,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Con i dati cellulare si riproducono solo gli episodi scaricati. Puoi cambiarlo in Impostazioni."
+          }
+        }
+      }
+    },
+    "Only whoever followed this show, or a family admin, can change it.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Změnit to může jen ten, kdo pořad začal odebírat, nebo správce rodiny."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmeniť to môže len ten, kto reláciu začal odoberať, alebo správca rodiny."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csak az módosíthatja, aki feliratkozott a műsorra, vagy a család adminisztrátora."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur wer dieser Sendung folgt, oder ein Familien-Admin kann das ändern."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seule la personne qui suit cette émission, ou un administrateur de la famille, peut la modifier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo quien sigue este programa, o un administrador de la familia, puede cambiarlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo chi segue questo programma, o un amministratore della famiglia, può modificarlo."
           }
         }
       }
@@ -13886,6 +14668,52 @@
         }
       }
     },
+    "Play a sample of %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přehrát ukázku: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prehrať ukážku: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minta lejátszása: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörprobe von %@ abspielen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter un extrait de %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproducir una muestra de %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riproduci un campione di %@"
+          }
+        }
+      }
+    },
     "Play the %@ translation": {
       "localizations": {
         "cs": {
@@ -14116,6 +14944,52 @@
         }
       }
     },
+    "Podcast Index": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index"
+          }
+        }
+      }
+    },
     "Podcasts": {
       "localizations": {
         "cs": {
@@ -14158,6 +15032,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Podcast"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkušební"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skúšobný"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Előzetes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préversion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista previa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteprima"
           }
         }
       }
@@ -14760,6 +15680,52 @@
         }
       }
     },
+    "Remove Key": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odebrat klíč"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstrániť kľúč"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulcs eltávolítása"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel entfernen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la clé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar la clave"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi la chiave"
+          }
+        }
+      }
+    },
     "Remove Server": {
       "localizations": {
         "cs": {
@@ -15318,6 +16284,282 @@
         }
       }
     },
+    "Save All": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit všechny"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť všetky"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Összes mentése"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout enregistrer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar todos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva tutti"
+          }
+        }
+      }
+    },
+    "Save Earlier Episodes": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit starší epizody"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť staršie epizódy"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korábbi epizódok mentése"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Folgen speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les épisodes précédents"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar episodios anteriores"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva episodi precedenti"
+          }
+        }
+      }
+    },
+    "Save Earlier Episodes…": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit starší epizody…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť staršie epizódy…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korábbi epizódok mentése…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ältere Folgen speichern …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les épisodes précédents…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar episodios anteriores…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva episodi precedenti…"
+          }
+        }
+      }
+    },
+    "Save new episodes": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukládat nové epizody"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukladať nové epizódy"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új epizódok mentése"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Folgen speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les nouveaux épisodes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar episodios nuevos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva nuovi episodi"
+          }
+        }
+      }
+    },
+    "Save the Newest 10": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložit 10 nejnovějších"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložiť 10 najnovších"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 10 legújabb mentése"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die neuesten 10 speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les 10 plus récents"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar los 10 más recientes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva i 10 più recenti"
+          }
+        }
+      }
+    },
+    "Saving · %lld": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukládá se · %lld"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukladá sa · %lld"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentés · %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gespeichert · %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement · %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardando · %lld"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvataggio · %lld"
+          }
+        }
+      }
+    },
     "Scanned or typed in, it lets one person join your family.": {
       "localizations": {
         "cs": {
@@ -15406,6 +16648,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scienza"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hledání"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hľadanie"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keresés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Búsqueda"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca"
           }
         }
       }
@@ -15912,6 +17200,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Condividi con l’amministratore della famiglia"
+          }
+        }
+      }
+    },
+    "Share with the family": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sdílet s rodinou"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdieľať s rodinou"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megosztás a családdal"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der Familie teilen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager avec la famille"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir con la familia"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condividi con la famiglia"
           }
         }
       }
@@ -17618,6 +18952,52 @@
         }
       }
     },
+    "Stop the sample of %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastavit ukázku: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zastaviť ukážku: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minta leállítása: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hörprobe von %@ stoppen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter l’extrait de %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener la muestra de %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrompi il campione di %@"
+          }
+        }
+      }
+    },
     "Stops at the end of the episode": {
       "localizations": {
         "cs": {
@@ -17844,6 +19224,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lo spazio di archiviazione si paga con il credito prepagato della famiglia, giorno per giorno."
+          }
+        }
+      }
+    },
+    "Store every new episode in own.audio as it is published, so it stays in your library even if the feed removes it.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každá nová epizoda se po vydání uloží do own.audio, takže vám zůstane v knihovně, i když ji kanál odstraní."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Každá nová epizóda sa po vydaní uloží do own.audio, takže vám zostane v knižnici, aj keď ju kanál odstráni."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden új epizód tárolása az own.audio szerveren a megjelenésekor, így akkor is a könyvtárában marad, ha a csatorna eltávolítja."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede neue Folge bei Erscheinen in own.audio speichern, damit sie in deiner Mediathek bleibt, auch wenn der Feed sie entfernt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stocker chaque nouvel épisode sur own.audio dès sa publication, pour qu’il reste dans votre bibliothèque même si le flux le retire."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda cada episodio nuevo en own.audio en cuanto se publica, para que siga en tu biblioteca aunque el feed lo retire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva ogni nuovo episodio su own.audio non appena viene pubblicato, così resta nella tua libreria anche se il feed lo rimuove."
           }
         }
       }
@@ -18354,6 +19780,52 @@
         }
       }
     },
+    "Tells you the newest episodes of the shows you follow.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Řekne vám nejnovější epizody pořadů, které odebíráte."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povie vám najnovšie epizódy relácií, ktoré odoberáte."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elmondja a követett műsorok legújabb epizódjait."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sagt dir die neuesten Folgen der Sendungen, denen du folgst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous indique les derniers épisodes des émissions que vous suivez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te dice los episodios más nuevos de los programas que sigues."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti dice gli episodi più recenti dei programmi che segui."
+          }
+        }
+      }
+    },
     "That Didn't Work": {
       "localizations": {
         "cs": {
@@ -18810,6 +20282,144 @@
           "stringUnit": {
             "state": "translated",
             "value": "Questo account è %@, non quello con cui è stato aggiunto il server. Accedi con lo stesso account, oppure aggiungi di nuovo il server per un altro account."
+          }
+        }
+      }
+    },
+    "That voice model is no longer offered. Choose another.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento hlasový model už není k dispozici. Vyberte jiný."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento hlasový model už nie je k dispozícii. Vyberte iný."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a hangmodell már nem érhető el. Válasszon egy másikat."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Stimmmodell wird nicht mehr angeboten. Wähl ein anderes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce modèle de voix n’est plus proposé. Choisissez-en un autre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese modelo de voz ya no se ofrece. Elige otro."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo modello vocale non è più disponibile. Scegline un altro."
+          }
+        }
+      }
+    },
+    "The Podcast Index can't be reached right now.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index teď není dostupný."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index teraz nie je dostupný."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Podcast Index most nem érhető el."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Podcast Index ist gerade nicht erreichbar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Podcast Index est injoignable pour le moment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede conectar con el Podcast Index ahora mismo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Podcast Index non è raggiungibile in questo momento."
+          }
+        }
+      }
+    },
+    "The Podcast Index didn't accept this key and secret.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index tento klíč a tajný klíč nepřijal."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcast Index tento kľúč a tajný kľúč neprijal."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Podcast Index nem fogadta el ezt a kulcsot és titkot."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Podcast Index hat diesen Schlüssel und dieses Geheimnis nicht angenommen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Podcast Index n’a pas accepté cette clé et ce secret."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Podcast Index no ha aceptado esta clave y este secreto."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Podcast Index non ha accettato questa chiave e questo segreto."
           }
         }
       }
@@ -19366,6 +20976,52 @@
         }
       }
     },
+    "The sample couldn't be played.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukázku se nepodařilo přehrát."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodarilo sa prehrať ukážku."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem sikerült lejátszani a mintát."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Hörprobe konnte nicht abgespielt werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire l’extrait."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido reproducir la muestra."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile riprodurre il campione."
+          }
+        }
+      }
+    },
     "The server can't be reached. Check the address and the network.": {
       "localizations": {
         "cs": {
@@ -19684,6 +21340,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il server comunica all’app i suoi altri indirizzi. Aggiungine uno che non conosce, per esempio una VPN come Tailscale; su ogni rete l’app usa il più veloce che risponde come questo server."
+          }
+        }
+      }
+    },
+    "The show and its episodes leave the library, and the family's translations of its episodes are deleted with them.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pořad i jeho epizody zmizí z knihovny a s nimi se smažou i rodinné překlady jeho epizod."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relácia aj jej epizódy zmiznú z knižnice a s nimi sa vymažú aj rodinné preklady jej epizód."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A műsor és epizódjai kikerülnek a könyvtárból, és velük együtt törlődnek az epizódok családi fordításai is."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sendung und ihre Folgen verschwinden aus der Mediathek, und die für die Familie erstellten Übersetzungen ihrer Folgen werden mit ihnen gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’émission et ses épisodes sont retirés de la bibliothèque, et les traductions de ses épisodes faites pour la famille sont supprimées avec eux."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El programa y sus episodios saldrán de la biblioteca, y con ellos se eliminarán las traducciones de sus episodios hechas para la familia."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il programma e i suoi episodi escono dalla libreria, e con loro vengono eliminate le traduzioni dei suoi episodi fatte per la famiglia."
           }
         }
       }
@@ -20470,6 +22172,52 @@
         }
       }
     },
+    "Today's limit for paid work (%@) is reached. Try again tomorrow.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešní limit placené práce (%@) je vyčerpán. Zkuste to zítra."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnešný limit platenej práce (%@) je vyčerpaný. Skúste to zajtra."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fizetős feladatok mai kerete (%@) elfogyott. Próbálja újra holnap."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das heutige Limit für kostenpflichtige Aufträge (%@) ist erreicht. Versuch es morgen noch einmal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite du jour pour les travaux payants (%@) est atteinte. Réessayez demain."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ha alcanzado el límite de hoy para trabajos de pago (%@). Inténtalo de nuevo mañana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il limite di oggi per i lavori a pagamento (%@) è stato raggiunto. Riprova domani."
+          }
+        }
+      }
+    },
     "Today's limit for paid work is reached. Try again tomorrow.": {
       "localizations": {
         "cs": {
@@ -20696,6 +22444,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Traduci in un’altra lingua"
+          }
+        }
+      }
+    },
+    "Translated into %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přeloženo do: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preložené do: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lefordítva: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersetzt in: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduit en : %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducido a: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradotto in: %@"
           }
         }
       }
@@ -21666,6 +23460,52 @@
         }
       }
     },
+    "Voice model": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hlasový model"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hlasový model"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangmodell"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stimmmodell"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle de voix"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo de voz"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modello vocale"
+          }
+        }
+      }
+    },
     "Website": {
       "localizations": {
         "cs": {
@@ -21800,6 +23640,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Al posto di ciò che condivide questa famiglia vedrai ciò che condividono i membri dell’altra."
+          }
+        }
+      }
+    },
+    "What you search for in Discover then goes to the Podcast Index too. The key stays on this device.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co hledáte v části Objevovat, pak putuje i do Podcast Indexu. Klíč zůstává v tomto zařízení."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čo hľadáte v sekcii Objavovať, potom ide aj do Podcast Indexu. Kľúč zostáva v tomto zariadení."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amit a Felfedezésben keres, az ezután a Podcast Indexhez is eljut. A kulcs ezen az eszközön marad."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was du in Entdecken suchst, geht dann auch an den Podcast Index. Der Schlüssel bleibt auf diesem Gerät."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous cherchez dans Découvrir est alors aussi envoyé au Podcast Index. La clé reste sur cet appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que buscas en Descubrir llega entonces también al Podcast Index. La clave se queda en este dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciò che cerchi in Scopri arriva allora anche al Podcast Index. La chiave resta su questo dispositivo."
+          }
+        }
+      }
+    },
+    "What's New": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co je nového"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čo je nové"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újdonságok"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was ist neu"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novità"
           }
         }
       }
@@ -22632,6 +24564,52 @@
         }
       }
     },
+    "Your shows have no new episodes.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaše pořady nemají žádné nové epizody."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaše relácie nemajú žiadne nové epizódy."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az Ön műsorainak nincs új epizódja."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Sendungen haben keine neuen Folgen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos émissions n’ont pas de nouvel épisode."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus programas no tienen episodios nuevos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi programmi non hanno nuovi episodi."
+          }
+        }
+      }
+    },
     "added by you": {
       "localizations": {
         "cs": {
@@ -23096,48 +25074,48 @@
         }
       }
     },
-    "own.audio Podcasts is free and open source (MPL-2.0). It talks only to the feeds you follow, Apple's podcast directory and the servers you add.": {
+    "own.audio Podcasts is free and open source (MPL-2.0). It talks only to the feeds you follow, Apple's podcast directory, the servers you add and, with your own key, the Podcast Index.": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts je zdarma a open source (MPL-2.0). Mluví jen s kanály, které odebíráte, s adresářem podcastů Applu a se servery, které přidáte."
+            "value": "own.audio Podcasts je zdarma a open source (MPL-2.0). Mluví jen s kanály, které odebíráte, s adresářem podcastů Applu, se servery, které přidáte, a s vaším vlastním klíčem i s Podcast Indexem."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts je zadarmo a open source (MPL-2.0). Komunikuje len s kanálmi, ktoré odoberáte, s adresárom podcastov Apple a so servermi, ktoré pridáte."
+            "value": "own.audio Podcasts je zadarmo a open source (MPL-2.0). Komunikuje len s kanálmi, ktoré odoberáte, s adresárom podcastov Apple, so servermi, ktoré pridáte, a s vaším vlastným kľúčom aj s Podcast Indexom."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Az own.audio Podcasts ingyenes és nyílt forráskódú (MPL-2.0). Csak az Ön által követett csatornákkal, az Apple podcastkatalógusával és az Ön által hozzáadott szerverekkel kommunikál."
+            "value": "Az own.audio Podcasts ingyenes és nyílt forráskódú (MPL-2.0). Csak az Ön által követett csatornákkal, az Apple podcastkatalógusával, az Ön által hozzáadott szerverekkel és saját kulccsal a Podcast Indexszel kommunikál."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts ist kostenlos und Open Source (MPL-2.0). Die App spricht nur mit den Feeds, denen du folgst, mit Apples Podcastverzeichnis und mit den Servern, die du hinzufügst."
+            "value": "own.audio Podcasts ist kostenlos und Open Source (MPL-2.0). Die App spricht nur mit den Feeds, denen du folgst, mit Apples Podcastverzeichnis, mit den Servern, die du hinzufügst, und mit deinem eigenen Schlüssel mit dem Podcast Index."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts est gratuit et open source (MPL-2.0). L’app ne communique qu’avec les flux que vous suivez, l’annuaire de podcasts d’Apple et les serveurs que vous ajoutez."
+            "value": "own.audio Podcasts est gratuit et open source (MPL-2.0). L’app ne communique qu’avec les flux que vous suivez, l’annuaire de podcasts d’Apple, les serveurs que vous ajoutez et, avec votre propre clé, le Podcast Index."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts es gratis y de código abierto (MPL-2.0). Solo se comunica con los feeds que sigues, el directorio de podcasts de Apple y los servidores que añades."
+            "value": "own.audio Podcasts es gratis y de código abierto (MPL-2.0). Solo se comunica con los feeds que sigues, el directorio de podcasts de Apple, los servidores que añades y, con tu propia clave, el Podcast Index."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "own.audio Podcasts è gratuita e open source (MPL-2.0). Comunica solo con i feed che segui, con il catalogo dei podcast di Apple e con i server che aggiungi."
+            "value": "own.audio Podcasts è gratuita e open source (MPL-2.0). Comunica solo con i feed che segui, con il catalogo dei podcast di Apple, con i server che aggiungi e, con la tua chiave, con il Podcast Index."
           }
         }
       }

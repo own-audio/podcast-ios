@@ -12,6 +12,9 @@ The app is the same on iPad, with the room used differently:
   sidebar button beside them turns them into a sidebar on the left, and back.
 - The iPad works in every orientation. (The iPhone app stays upright.)
 - Lists use the whole width, so long episode titles fit on one line.
+- **Shows** is a list beside the chosen show's page, so you can go from show to show without
+  going back. Until you choose one, the page says **Choose a Show**. In a narrow window (Split
+  View or Slide Over) it is the grid of the iPhone.
 
 ![New Episodes on iPad](images/ipad-1-new-episodes.jpg){: width="600"}
 
