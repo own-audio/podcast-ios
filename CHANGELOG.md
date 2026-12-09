@@ -6,6 +6,8 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-09 (TestFlight)
+
 ### Added
 
 - **Following on an own.audio server** with **Share with the family**: Add a Show, a show
