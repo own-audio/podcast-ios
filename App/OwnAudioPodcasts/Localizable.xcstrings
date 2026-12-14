@@ -5698,6 +5698,52 @@
         }
       }
     },
+    "Couldn't Save": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nepodařilo se uložit"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nepodarilo sa uložiť"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nem sikerült menteni"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Speichern nicht möglich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible d’enregistrer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se ha podido guardar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossibile salvare"
+          }
+        }
+      }
+    },
     "Couldn't change that setting": {
       "localizations": {
         "cs": {
@@ -7764,6 +7810,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qui compaiono gli episodi che scarichi, ognuno con la fonte da cui proviene, e si riproducono anche senza rete."
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všichni"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Všetci"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mindenki"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tout le monde"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tutti"
           }
         }
       }
@@ -12598,6 +12690,52 @@
         }
       }
     },
+    "Nobody": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikdo"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nikto"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Senki"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Niemand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Personne"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nadie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nessuno"
+          }
+        }
+      }
+    },
     "Not Shared": {
       "localizations": {
         "cs": {
@@ -13656,6 +13794,52 @@
         }
       }
     },
+    "Only the family's admin can choose who can listen.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kdo to smí poslouchat, může určit jen správce rodiny."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kto to smie počúvať, môže určiť len správca rodiny."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Csak a család adminisztrátora választhatja ki, ki hallgathatja."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nur der Administrator der Familie kann festlegen, wer das hören darf."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seul l’administrateur de la famille peut choisir qui peut l’écouter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Solo el administrador de la familia puede elegir quién puede escucharlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Solo l’amministratore della famiglia può scegliere chi può ascoltarlo."
+          }
+        }
+      }
+    },
     "Only whoever followed this show, or a family admin, can change it.": {
       "localizations": {
         "cs": {
@@ -14112,6 +14296,52 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "Altre app di podcast"
+          }
+        }
+      }
+    },
+    "Other admins can always listen.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatní správci mohou poslouchat vždy."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ostatní správcovia môžu počúvať vždy."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A többi adminisztrátor mindig hallgathatja."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Andere Administratoren können immer zuhören."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les autres administrateurs peuvent toujours écouter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Los demás administradores siempre pueden escucharlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gli altri amministratori possono sempre ascoltarlo."
           }
         }
       }
@@ -16510,6 +16740,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salva i 10 più recenti"
+          }
+        }
+      }
+    },
+    "Saving shares this show with the family, for the members switched on.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po uložení bude pořad sdílený s rodinou, pro zapnuté členy."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Po uložení bude relácia zdieľaná s rodinou, pre zapnutých členov."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mentéskor a műsor megosztásra kerül a családdal, a bekapcsolt tagok számára."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Beim Sichern wird die Sendung mit der Familie geteilt, für die eingeschalteten Mitglieder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’enregistrement partage cette émission avec la famille, pour les membres activés."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Al guardar, el programa se comparte con la familia, para los miembros activados."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Salvando, il programma viene condiviso con la famiglia, per i membri attivati."
           }
         }
       }
@@ -21528,6 +21804,52 @@
         }
       }
     },
+    "There are no other members to set this for.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejsou tu další členové, pro které by to šlo nastavit."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nie sú tu ďalší členovia, pre ktorých by sa to dalo nastaviť."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nincs más tag, akinek ez beállítható."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es gibt keine weiteren Mitglieder, für die sich das einstellen ließe."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il n’y a pas d’autres membres pour qui le régler."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay otros miembros para quienes ajustarlo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Non ci sono altri membri per cui impostarlo."
+          }
+        }
+      }
+    },
     "There is nothing to play; follow a show in own.podcast first.": {
       "localizations": {
         "cs": {
@@ -23824,6 +24146,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durante lo streaming, i minuti successivi dell’episodio vengono conservati su questo dispositivo, così un’interruzione della rete non si sente; con la modalità dati ridotti, 5 minuti."
+          }
+        }
+      }
+    },
+    "Who Can Listen": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kdo to smí poslouchat"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kto to smie počúvať"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ki hallgathatja"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wer das hören darf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Qui peut l’écouter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quién puede escucharlo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chi può ascoltarlo"
+          }
+        }
+      }
+    },
+    "Who Can Listen…": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kdo to smí poslouchat…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kto to smie počúvať…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ki hallgathatja…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wer das hören darf …"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Qui peut l’écouter…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quién puede escucharlo…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chi può ascoltarlo…"
           }
         }
       }

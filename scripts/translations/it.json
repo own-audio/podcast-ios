@@ -522,7 +522,16 @@
   "Your shows have no new episodes.": "I tuoi programmi non hanno nuovi episodi.",
   "New episodes: %@.": "Nuovi episodi: %@.",
   "Choose a Show": "Scegli un programma",
-  "Its episodes appear here.": "I suoi episodi compaiono qui."
+  "Its episodes appear here.": "I suoi episodi compaiono qui.",
+  "Who Can Listen": "Chi può ascoltarlo",
+  "Who Can Listen…": "Chi può ascoltarlo…",
+  "Everyone": "Tutti",
+  "Nobody": "Nessuno",
+  "There are no other members to set this for.": "Non ci sono altri membri per cui impostarlo.",
+  "Couldn't Save": "Impossibile salvare",
+  "Other admins can always listen.": "Gli altri amministratori possono sempre ascoltarlo.",
+  "Only the family's admin can choose who can listen.": "Solo l’amministratore della famiglia può scegliere chi può ascoltarlo.",
+  "Saving shares this show with the family, for the members switched on.": "Salvando, il programma viene condiviso con la famiglia, per i membri attivati."
  },
  "plurals": {
   "%lld min saved": {

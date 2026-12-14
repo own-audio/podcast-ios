@@ -179,6 +179,9 @@ struct ShowView: View {
     }
     @State private var isShowingSettings = false
     @State private var confirmUnfollow = false
+    /// own.audio only: whether the family sees the show, for "Who Can Listen"; nil elsewhere.
+    @State private var isShared: Bool?
+    @State private var isChoosingListeners = false
     /// Languages each episode is translated into, by episode id (own.audio).
     @State private var translatedLanguages: [String: [String]] = [:]
     /// Translations unfollowing deletes with the show, asked when Unfollow is chosen.
@@ -243,6 +246,10 @@ struct ShowView: View {
                     if let feed = show.show.feedURL {
                         ShareLink(item: feed) { Label("Share Feed", systemImage: "square.and.arrow.up") }
                     }
+                    if isShared != nil, let serverId = show.source.serverId, FamilyAdmin.shared.source(model, serverId: serverId) != nil {
+                        Button { isChoosingListeners = true } label: { Label("Who Can Listen…", systemImage: "person.2.badge.gearshape") }
+                            .accessibilityIdentifier("show.listeners")
+                    }
                     if model.canUnfollow(show) {
                         Button(role: .destructive) {
                             Task {
@@ -258,7 +265,14 @@ struct ShowView: View {
                 .accessibilityIdentifier("show.menu")
             }
         }
-        .sheet(isPresented: $isShowingSettings) { ShowSettingsView(show: show) }
+        .sheet(isPresented: $isShowingSettings, onDismiss: { Task { isShared = await model.isShared(show) } }) { ShowSettingsView(show: show) }
+        .sheet(isPresented: $isChoosingListeners) {
+            WhoCanListenSheet(show: show, isShared: isShared == true) { isShared = true }
+        }
+        .task(id: show.id) {
+            isShared = await model.isShared(show)
+            if let serverId = show.source.serverId { _ = FamilyAdmin.shared.source(model, serverId: serverId) }
+        }
         .confirmationDialog("Unfollow \(Mojibake.repair(show.show.title))?", isPresented: $confirmUnfollow, titleVisibility: .visible) {
             Button("Unfollow", role: .destructive) {
                 Task {
@@ -297,6 +311,7 @@ struct ShowSettingsView: View {
     @State private var shared: Bool?
     @State private var isChangingSharing = false
     @State private var sharingError: String?
+    @State private var isChoosingListeners = false
     /// own.audio only: whether the server stores new episodes; nil where it can't.
     @State private var storesNew: Bool?
     @State private var isChangingStoring = false
@@ -382,9 +397,13 @@ struct ShowSettingsView: View {
                 }
             }
             .task {
+                if let serverId = show.source.serverId { _ = FamilyAdmin.shared.source(model, serverId: serverId) }
                 shared = await model.isShared(show)
                 storesNew = await model.storesNewEpisodes(show)
                 if storesNew != nil { notStored = try? await model.storeEpisodes(show, preview: true) }
+            }
+            .sheet(isPresented: $isChoosingListeners) {
+                WhoCanListenSheet(show: show, isShared: false) { shared = true }
             }
             .confirmationDialog("Save Earlier Episodes", isPresented: $confirmsStoring, titleVisibility: .visible, presenting: notStored) { notStored in
                 Button("Save All") { store(latest: nil) }
@@ -446,6 +465,11 @@ struct ShowSettingsView: View {
     }
 
     private func change(sharing: Bool) {
+        // The family's admin chooses who in the family instead of sharing with all of it.
+        if sharing, let serverId = show.source.serverId, FamilyAdmin.shared.source(model, serverId: serverId) != nil {
+            isChoosingListeners = true
+            return
+        }
         let before = shared
         shared = sharing
         isChangingSharing = true

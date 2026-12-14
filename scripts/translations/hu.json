@@ -522,7 +522,16 @@
   "Your shows have no new episodes.": "Az Ön műsorainak nincs új epizódja.",
   "New episodes: %@.": "Új epizódok: %@.",
   "Choose a Show": "Válasszon egy műsort",
-  "Its episodes appear here.": "Az epizódjai itt jelennek meg."
+  "Its episodes appear here.": "Az epizódjai itt jelennek meg.",
+  "Who Can Listen": "Ki hallgathatja",
+  "Who Can Listen…": "Ki hallgathatja…",
+  "Everyone": "Mindenki",
+  "Nobody": "Senki",
+  "There are no other members to set this for.": "Nincs más tag, akinek ez beállítható.",
+  "Couldn't Save": "Nem sikerült menteni",
+  "Other admins can always listen.": "A többi adminisztrátor mindig hallgathatja.",
+  "Only the family's admin can choose who can listen.": "Csak a család adminisztrátora választhatja ki, ki hallgathatja.",
+  "Saving shares this show with the family, for the members switched on.": "Mentéskor a műsor megosztásra kerül a családdal, a bekapcsolt tagok számára."
  },
  "plurals": {
   "%lld min saved": {

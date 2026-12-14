@@ -3,7 +3,7 @@ import OwnAudioKit
 
 // The household, the signed-in devices and live updates on an own.audio server. Copied from
 // the books app's `Household.swift` and `OwnAudioSource`: the same server API, the same
-// screens; sharing an item with the family is left out, since a podcast is followed, not owned.
+// screens; sharing a show with the family is the show's own (`OwnAudioPodcastSource.setShared`).
 
 /// A household on the server: the people in it. Only own.audio servers have one.
 public struct HouseholdInfo: Sendable, Equatable {
@@ -21,6 +21,8 @@ public struct HouseholdMember: Sendable, Equatable, Identifiable {
     public let isAdmin: Bool
     /// Invited, not signed in yet.
     public let isPending: Bool
+    /// False for someone an admin has turned off.
+    public let isActive: Bool
     public let isMe: Bool
     /// For `HouseholdSource.picture`.
     public let picture: String?
@@ -96,7 +98,7 @@ extension OwnAudioPodcastSource: HouseholdSource {
                 members: members.map {
                     HouseholdMember(
                         id: $0.userId, name: $0.name, isAdmin: $0.role == "admin", isPending: $0.pending == true,
-                        isMe: $0.userId == f.me.userId, picture: $0.image
+                        isActive: $0.active != false, isMe: $0.userId == f.me.userId, picture: $0.image
                     )
                 }
                 // You first, then admins, then by name.
@@ -206,5 +208,23 @@ public enum LiveChange: Sendable, Equatable {
             self = .translation(episodeId: fields?["episode_id"] as? String)
         default: return nil
         }
+    }
+}
+
+// Who in the household may hear which show, as OwnAudioKit reads and merges it. Only the
+// household's admin may read or change it.
+public typealias MemberAccess = OwnAudioKit.MemberAccess
+public typealias AccessKind = OwnAudioKit.AccessKind
+public typealias GroupState = OwnAudioKit.GroupState
+
+extension OwnAudioPodcastSource {
+    /// A member's default and exceptions.
+    public func memberAccess(memberId: String) async throws -> MemberAccess {
+        try await translating { try await client.memberAccess(userId: memberId) }
+    }
+
+    /// Replaces all of the member's exceptions for `kind`; see `MemberAccess.withGroup`.
+    public func replaceGrants(memberId: String, kind: AccessKind, allow: [String], deny: [String]) async throws {
+        try await translating { try await client.replaceGrants(userId: memberId, kind: kind, allow: allow, deny: deny) }
     }
 }

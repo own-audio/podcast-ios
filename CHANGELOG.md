@@ -6,6 +6,22 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Who can listen, for the family's admin on own.audio (ported from own.audio Books, itself
+  from Music). On a show, the admin's **Share with the family** in Show Settings opens a sheet
+  of the family's members with a switch each, plus Everyone and Nobody; **Who Can Listen…** in
+  the show's menu opens it for any own.audio show (a shared one, anyone's, or the admin's own).
+  Save shares the show first if it is the admin's and private, then, for each member whose
+  answer changed, reads `GET /api/v1/family/members/{id}/access` afresh and writes
+  `PUT /api/v1/family/members/{id}/grants` for `podcast`: a full replace, so the member's
+  other exceptions are kept and only what differs from their default is stored. Admins,
+  turned-off and invited members are not listed (the server never restricts admins).
+  `/api/v1` on purpose: per-member grants stay off v2. Members who are not admins share with
+  the whole family as before; the phone's own shows and other servers show none of it.
+  Strings in all seven languages (the six machine-written ones marked for review), through
+  `scripts/make-catalog.py`.
+
 ## [1.0.3] - 2026-12-09 (TestFlight)
 
 ### Added

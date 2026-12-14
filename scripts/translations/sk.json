@@ -522,7 +522,16 @@
   "Your shows have no new episodes.": "Vaše relácie nemajú žiadne nové epizódy.",
   "New episodes: %@.": "Nové epizódy: %@.",
   "Choose a Show": "Vyberte reláciu",
-  "Its episodes appear here.": "Tu sa zobrazia jej epizódy."
+  "Its episodes appear here.": "Tu sa zobrazia jej epizódy.",
+  "Who Can Listen": "Kto to smie počúvať",
+  "Who Can Listen…": "Kto to smie počúvať…",
+  "Everyone": "Všetci",
+  "Nobody": "Nikto",
+  "There are no other members to set this for.": "Nie sú tu ďalší členovia, pre ktorých by sa to dalo nastaviť.",
+  "Couldn't Save": "Nepodarilo sa uložiť",
+  "Other admins can always listen.": "Ostatní správcovia môžu počúvať vždy.",
+  "Only the family's admin can choose who can listen.": "Kto to smie počúvať, môže určiť len správca rodiny.",
+  "Saving shares this show with the family, for the members switched on.": "Po uložení bude relácia zdieľaná s rodinou, pre zapnutých členov."
  },
  "plurals": {
   "%lld min saved": {

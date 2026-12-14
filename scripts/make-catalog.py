@@ -533,6 +533,15 @@ cs = {
  "That file can't be read.": "Tento soubor nejde přečíst.",
  "That file has no podcast feeds in it.": "V tomto souboru nejsou žádné podcastové kanály.",
  "That file is not a list of podcasts (OPML).": "Tento soubor není seznam podcastů (OPML).",
+ "Who Can Listen": "Kdo to smí poslouchat",
+ "Who Can Listen…": "Kdo to smí poslouchat…",
+ "Everyone": "Všichni",
+ "Nobody": "Nikdo",
+ "There are no other members to set this for.": "Nejsou tu další členové, pro které by to šlo nastavit.",
+ "Couldn't Save": "Nepodařilo se uložit",
+ "Other admins can always listen.": "Ostatní správci mohou poslouchat vždy.",
+ "Only the family's admin can choose who can listen.": "Kdo to smí poslouchat, může určit jen správce rodiny.",
+ "Saving shares this show with the family, for the members switched on.": "Po uložení bude pořad sdílený s rodinou, pro zapnuté členy.",
 }
 # Plural keys: en variations (one/other) and cs (one/few/many/other).
 plurals = {
@@ -575,6 +584,15 @@ UNREVIEWED = {
  "That file has no podcast feeds in it.",
  "That file is not a list of podcasts (OPML).",
  "%lld shows in this file",
+ "Who Can Listen",
+ "Who Can Listen…",
+ "Everyone",
+ "Nobody",
+ "There are no other members to set this for.",
+ "Couldn't Save",
+ "Other admins can always listen.",
+ "Only the family's admin can choose who can listen.",
+ "Saving shares this show with the family, for the members switched on.",
 }
 def other(lang, v, key=None): return unit(v, "translated" if lang in REVIEWED and key not in UNREVIEWED else "needs_review")
 def add_others(localizations, section, key):

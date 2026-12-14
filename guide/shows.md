@@ -42,6 +42,7 @@ The **⋯** (**More**) menu at the top has:
 | **Show Settings** | This show's own settings, below. |
 | **Website** | The show's website, when the feed gives one. |
 | **Share Feed** | Shares the feed address, to send to someone or open in another app. |
+| **Who Can Listen…** | Which family members may hear the show. Only for the family's admin on an own.audio server; see [Who can listen](#who-can-listen). |
 | **Unfollow** | Asks first. On this iPhone, the show's episodes, positions, downloads and Up Next entries are removed. On an own.audio server the show leaves the library for everyone it was shared with, and the confirmation says so when the family's translations of its episodes would be deleted with it. |
 
 On an own.audio server, only whoever followed a show, or a family admin for a shared one, can
@@ -71,6 +72,14 @@ Under **Downloads**:
 On an own.audio server, **Share with the family** decides whether everyone in your family
 sees the show and its episodes. It changes on the server at once, so **Cancel** doesn't undo
 it. Only whoever followed the show can change it.
+
+### Who can listen
+
+The family's admin chooses who in the family hears a show. For the admin, turning on **Share
+with the family** opens **Who Can Listen** instead: the family's members with a switch each,
+and **Everyone** and **Nobody** to set them all. **Save** shares the show and lets only the
+members switched on listen. On a show already shared, anyone's, **Who Can Listen…** in the
+show's **⋯** menu opens the same list. Other admins aren't listed: they can always listen.
 
 Also on an own.audio server, for a show followed by its feed:
 

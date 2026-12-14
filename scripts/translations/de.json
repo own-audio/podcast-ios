@@ -522,7 +522,16 @@
   "Your shows have no new episodes.": "Deine Sendungen haben keine neuen Folgen.",
   "New episodes: %@.": "Neue Folgen: %@.",
   "Choose a Show": "Wähl eine Sendung",
-  "Its episodes appear here.": "Ihre Folgen erscheinen hier."
+  "Its episodes appear here.": "Ihre Folgen erscheinen hier.",
+  "Who Can Listen": "Wer das hören darf",
+  "Who Can Listen…": "Wer das hören darf …",
+  "Everyone": "Alle",
+  "Nobody": "Niemand",
+  "There are no other members to set this for.": "Es gibt keine weiteren Mitglieder, für die sich das einstellen ließe.",
+  "Couldn't Save": "Speichern nicht möglich",
+  "Other admins can always listen.": "Andere Administratoren können immer zuhören.",
+  "Only the family's admin can choose who can listen.": "Nur der Administrator der Familie kann festlegen, wer das hören darf.",
+  "Saving shares this show with the family, for the members switched on.": "Beim Sichern wird die Sendung mit der Familie geteilt, für die eingeschalteten Mitglieder."
  },
  "plurals": {
   "%lld min saved": {
