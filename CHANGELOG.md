@@ -8,6 +8,11 @@ All notable changes to own.audio Podcasts. The format follows
 
 ### Added
 
+- A rating request: Apple's own "Enjoying the app?" dialog, at most once per version, when the
+  app comes to the screen at least a week after its first start and after three different days
+  of listening; never on the first-run screen or under the UI tests. The first start, the days
+  and the version last asked are kept only on the device and sent nowhere; whether the dialog
+  really shows is up to iOS.
 - Who can listen, for the family's admin on own.audio (ported from own.audio Books, itself
   from Music). On a show, the admin's **Share with the family** in Show Settings opens a sheet
   of the family's members with a switch each, plus Everyone and Nobody; **Who Can Listen…** in

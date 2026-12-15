@@ -847,6 +847,8 @@ final class AppModel {
     }
 
     private func positionReported(_ position: SpokenEngine.Position) {
+        // Something is playing: today counts as a day of listening for the rating request.
+        ReviewPromptStore.noteListening()
         guard let (ref, _) = SourcedEpisode.parse(position.bookId), source(ref) != nil else { return }
         let played = position.finished || ListeningProgress.reachedEnd(positionMs: position.positionMs, durationMs: engine.durationMs)
         let value = ListeningProgress(positionMs: position.positionMs, played: played, updatedAt: position.at)

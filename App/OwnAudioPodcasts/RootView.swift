@@ -1,4 +1,5 @@
 import PodcastLibrary
+import StoreKit
 import SwiftUI
 
 /// First run: find a show or add a server. After that four tabs — New Episodes, Shows,
@@ -10,6 +11,7 @@ struct RootView: View {
     @State private var isShowingPlayer = false
     @State private var tab: AppTab = .inbox
     @AppStorage(AccentChoice.storageKey) private var accent: AccentChoice = .app
+    @Environment(\.requestReview) private var requestReview
 
     private enum AppTab: Hashable { case inbox, shows, downloads, search }
 
@@ -75,6 +77,18 @@ struct RootView: View {
         }
         .onChange(of: model.engine.errorMessage) { _, message in
             if let message, !isShowingPlayer { model.actionError = message }
+        }
+        // The rating request: a week after the first start, after three days of listening, at
+        // most once per version, when the app comes to the screen rather than in the middle of
+        // something. iOS decides whether the dialog really shows.
+        // On a cold start the app is active before it has loaded, so both together.
+        .onChange(of: scenePhase == .active && model.hasLoaded, initial: true) { _, ready in
+            guard ready,
+                  ReviewPromptStore.shouldAskNow(isOnboarding: model.isEmpty) else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                requestReview()
+            }
         }
         .tint(accent.color)
         // Alerts and menus are drawn by UIKit, which takes the window's tint.
