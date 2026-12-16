@@ -1,0 +1,10 @@
+New
+• Import and export your shows as OPML.
+• On iPad, Shows opens as a list with the chosen show beside it.
+• Search Podcast Index with your own key, in Settings.
+• Ask Siri what's new: it reads out the three newest episodes.
+• With no shows yet, New Episodes helps you follow your first one.
+• On own.audio: follow and share shows with your family, and the family's admin chooses who can listen to each show.
+
+Fixed
+• Discover opens one category at a time, Similar Shows appear under a show, and a show found in Discover shows its description and latest episodes.

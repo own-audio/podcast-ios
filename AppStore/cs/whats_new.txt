@@ -1,0 +1,10 @@
+Nové
+• Import a export pořadů ve formátu OPML.
+• Na iPadu se Pořady otevřou jako seznam s vybraným pořadem vedle.
+• Hledání v Podcast Index s vlastním klíčem, v Nastavení.
+• Zeptejte se Siri, co je nového: přečte tři nejnovější epizody.
+• Když ještě nic neodebíráte, Nové epizody vám pomohou začít.
+• Na own.audio: odebírejte a sdílejte pořady s rodinou a správce rodiny vybere, kdo může který pořad poslouchat.
+
+Opraveno
+• Objevovat otevře vždy jen jednu kategorii, pod pořadem se ukážou podobné pořady a pořad nalezený v Objevovat ukáže popis a nejnovější epizody.

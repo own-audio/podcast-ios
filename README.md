@@ -6,9 +6,12 @@
 
 <p align="center">A native podcast player for iPhone and iPad that needs no account and no server.</p>
 
-<!-- App Store badge goes here once the app is released, as in music-ios and book-ios. -->
+<p align="center">
+  <a href="https://apps.apple.com/app/own-audio-podcasts/id6824234242"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="44"></a>
+</p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/own-audio-podcasts/id6824234242">App Store</a> ·
   <a href="https://own-audio.github.io/podcast-ios/">User guide</a> ·
   <a href="https://www.own.audio">Website</a> ·
   <a href="PRIVACY.md">Privacy</a> ·

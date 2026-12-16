@@ -6,6 +6,8 @@ All notable changes to own.audio Podcasts. The format follows
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-16
+
 ### Added
 
 - A rating request: Apple's own "Enjoying the app?" dialog, at most once per version, when the
@@ -27,7 +29,6 @@ All notable changes to own.audio Podcasts. The format follows
   Strings in all seven languages (the six machine-written ones marked for review), through
   `scripts/make-catalog.py`.
 
-## [1.0.3] - 2026-12-09 (TestFlight)
 
 ### Added
 
